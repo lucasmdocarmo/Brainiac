@@ -1,0 +1,17 @@
+{
+  "apiVersion": "brainiac-reasoning-requests/v1",
+  "requests": [
+    {
+      "apiVersion": "brainiac-reasoning-request/v1",
+      "run": "run:fixture",
+      "task": "task:parse",
+      "candidate": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "configuration": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "purpose": "plan",
+      "prompt": "Suggest a task plan for checked bounded-u64 parsing.",
+      "context": [
+        "Offline fixture data; no observed execution evidence."
+      ]
+    }
+  ]
+}

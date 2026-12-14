@@ -1,0 +1,38 @@
+{
+  "apiVersion": "brainiac-workflow-packet/v1",
+  "sequence": 1,
+  "task": "task:design",
+  "action": {
+    "proposal": {
+      "id": "action:design-1",
+      "task": "task:design",
+      "run": "run:feature",
+      "snapshot": "0000000000000000000000000000000000000000000000000000000000000000",
+      "operation": {
+        "record-design/v1": {
+          "content": "d3c6756b0099187e72ada06ea75822a353a7fc35764c677714f1d9cb192d9662"
+        }
+      },
+      "effects": [
+        "export_evidence"
+      ]
+    },
+    "configuration": "0000000000000000000000000000000000000000000000000000000000000000",
+    "tool": "7a63659c0cc6d2b6d8f7343105e87f121cf20eb378a0f90a1024cd087d3ad6d8",
+    "artifact": "d3c6756b0099187e72ada06ea75822a353a7fc35764c677714f1d9cb192d9662",
+    "environment": "local",
+    "resources": [
+      {
+        "area": "evidence",
+        "name": "design"
+      }
+    ],
+    "timeout_ms": 1000
+  },
+  "work": {
+    "design": {
+      "content": "Preserve the existing parser API and project settings. Guard decimal arithmetic before multiplication and addition; test the specified boundaries."
+    }
+  },
+  "script": null
+}

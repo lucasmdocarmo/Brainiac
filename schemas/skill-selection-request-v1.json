@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "explicit": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "role": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    },
+    "taskKind": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "task",
+    "taskKind",
+    "role",
+    "explicit"
+  ],
+  "title": "Request",
+  "type": "object"
+}

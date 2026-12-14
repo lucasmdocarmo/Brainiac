@@ -1,0 +1,14 @@
+{
+  "apiVersion": "brainiac-script/v1",
+  "name": "defect-repair",
+  "steps": [
+    {
+      "request": "2612e449b61255b79117e7376fe38a15ec4ed564b52a01d832cffc995033b4ac",
+      "output": "{\"body\":{\"request\":{\"effects\":[\"read_source\",\"patch_source\"],\"id\":\"action:defect\",\"operation\":{\"patch/v1\":{\"diff\":\"3fdcca77a06c5c9fc7bb0ab1292b7f5b1425ea52db1da59e37c5d06e66de8941\"}},\"run\":\"run:fixture\",\"snapshot\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"task\":\"task:parse\"}},\"schema\":\"brainiac-protocol/v1\"}"
+    },
+    {
+      "request": "3844c3ee4b796a04dacc4ac33ffcfcdca7b13439424b9ea9fa1c1b8d93cad23a",
+      "output": "{\"body\":{\"request\":{\"effects\":[\"read_source\",\"patch_source\"],\"id\":\"action:repair\",\"operation\":{\"patch/v1\":{\"diff\":\"31b9e4a994cad4d6130a51474f6336a17499c8a3b08716021206029433cd2814\"}},\"run\":\"run:fixture\",\"snapshot\":\"dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd\",\"task\":\"task:parse\"}},\"schema\":\"brainiac-protocol/v1\"}"
+    }
+  ]
+}

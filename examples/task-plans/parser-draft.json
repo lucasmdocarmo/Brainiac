@@ -1,0 +1,108 @@
+{
+  "apiVersion": "brainiac-task-plan-draft/v1",
+  "tasks": [
+    {
+      "id": "task:design",
+      "title": "Document parser boundaries and existing interface",
+      "role": "designer",
+      "dependsOn": [],
+      "budget": {
+        "wallTimeSeconds": 60,
+        "maxAttempts": 2
+      },
+      "requiredOutputs": [
+        "design"
+      ],
+      "requirements": [
+        "requirement:decimal"
+      ],
+      "checks": []
+    },
+    {
+      "id": "task:implement",
+      "title": "Implement checked decimal parsing",
+      "role": "implementer",
+      "dependsOn": [
+        "task:design"
+      ],
+      "budget": {
+        "wallTimeSeconds": 60,
+        "maxAttempts": 2
+      },
+      "requiredOutputs": [
+        "patch"
+      ],
+      "requirements": [
+        "requirement:decimal"
+      ],
+      "checks": []
+    },
+    {
+      "id": "task:verify",
+      "title": "Build and test parser acceptance boundaries",
+      "role": "tester",
+      "dependsOn": [
+        "task:implement"
+      ],
+      "budget": {
+        "wallTimeSeconds": 60,
+        "maxAttempts": 2
+      },
+      "requiredOutputs": [
+        "check-results"
+      ],
+      "requirements": [
+        "requirement:decimal"
+      ],
+      "checks": [
+        {
+          "id": "build",
+          "kind": "build",
+          "requirement": null,
+          "acceptance": []
+        },
+        {
+          "id": "parser-cases",
+          "kind": "behavior-tests",
+          "requirement": "requirement:decimal",
+          "acceptance": [
+            "AC-boundaries",
+            "AC-caller-limit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "task:review",
+      "title": "Review candidate and criterion coverage",
+      "role": "reviewer",
+      "dependsOn": [
+        "task:verify"
+      ],
+      "budget": {
+        "wallTimeSeconds": 60,
+        "maxAttempts": 2
+      },
+      "requiredOutputs": [
+        "review"
+      ],
+      "requirements": [
+        "requirement:decimal"
+      ],
+      "checks": [
+        {
+          "id": "review",
+          "kind": "review",
+          "requirement": null,
+          "acceptance": []
+        },
+        {
+          "id": "coverage",
+          "kind": "requirement-coverage",
+          "requirement": "requirement:decimal",
+          "acceptance": []
+        }
+      ]
+    }
+  ]
+}

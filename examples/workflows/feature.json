@@ -1,0 +1,130 @@
+{
+  "apiVersion": "brainiac-workflow/v1",
+  "kind": "WorkflowDefinition",
+  "metadata": {
+    "id": "engineering.feature",
+    "version": "1"
+  },
+  "steps": [
+    {
+      "id": "inspect",
+      "action": "repository.inspect",
+      "dependsOn": [],
+      "actionContract": "1"
+    },
+    {
+      "id": "specify",
+      "action": "engineering.specify",
+      "dependsOn": [
+        "inspect"
+      ],
+      "actionContract": "1",
+      "inputs": [
+        {
+          "step": "inspect",
+          "output": "inventory"
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "action": "engineering.design",
+      "dependsOn": [
+        "specify"
+      ],
+      "actionContract": "1",
+      "inputs": [
+        {
+          "step": "specify",
+          "output": "requirements"
+        }
+      ]
+    },
+    {
+      "id": "implement",
+      "action": "engineering.implement",
+      "dependsOn": [
+        "design"
+      ],
+      "actionContract": "1",
+      "inputs": [
+        {
+          "step": "design",
+          "output": "design"
+        }
+      ]
+    },
+    {
+      "id": "verify",
+      "action": "engineering.verify",
+      "dependsOn": [
+        "implement"
+      ],
+      "actionContract": "1",
+      "inputs": [
+        {
+          "step": "implement",
+          "output": "patch"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "action": "engineering.review",
+      "dependsOn": [
+        "verify"
+      ],
+      "actionContract": "1",
+      "inputs": [
+        {
+          "step": "verify",
+          "output": "check-results"
+        }
+      ]
+    },
+    {
+      "id": "deliver",
+      "action": "engineering.deliver",
+      "dependsOn": [
+        "review"
+      ],
+      "actionContract": "1",
+      "inputs": [
+        {
+          "step": "review",
+          "output": "review"
+        },
+        {
+          "step": "specify",
+          "output": "requirements"
+        },
+        {
+          "step": "specify",
+          "output": "plan"
+        },
+        {
+          "step": "implement",
+          "output": "patch"
+        },
+        {
+          "step": "verify",
+          "output": "check-results"
+        }
+      ]
+    }
+  ],
+  "repair": {
+    "from": "verify",
+    "to": "implement",
+    "maxAttempts": 3,
+    "preserveAttemptEvidence": true,
+    "invalidateDownstream": [
+      "review",
+      "deliver"
+    ]
+  },
+  "completion": {
+    "predicate": "all-required-evidence-current-and-passing",
+    "modelAssertionSufficient": false
+  }
+}

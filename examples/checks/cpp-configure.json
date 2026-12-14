@@ -1,0 +1,15 @@
+{
+  "apiVersion": "brainiac-check-options/v1",
+  "adapter": "cmake_ctest",
+  "phase": "configure",
+  "dependencies": [],
+  "action": "action:cpp-configure",
+  "task": "task:parser",
+  "buildDirectory": "cpp",
+  "scratchDirectory": "cpp",
+  "timeoutMs": 30000,
+  "outputLimit": 65536,
+  "preset": "fixture-debug",
+  "arguments": [],
+  "explicitTool": null
+}

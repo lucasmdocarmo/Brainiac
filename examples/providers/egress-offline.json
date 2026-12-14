@@ -1,0 +1,6 @@
+{
+  "apiVersion": "brainiac-provider-egress/v1",
+  "mode": "offline",
+  "maxRequestBytes": 65536,
+  "destinations": []
+}

@@ -1,0 +1,13 @@
+{
+  "apiVersion": "brainiac-task-plan-input/v1",
+  "id": "plan:parser",
+  "task": "task:planning",
+  "specification": "0000000000000000000000000000000000000000000000000000000000000000",
+  "previous": null,
+  "reason": "Initial parser feature decomposition",
+  "evidence": [],
+  "skills": [
+    "native.decomposition",
+    "native.test-design"
+  ]
+}

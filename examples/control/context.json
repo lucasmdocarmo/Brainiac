@@ -1,0 +1,66 @@
+{
+  "grant": "grant:example",
+  "revision": 1,
+  "expires_at_ms": 10000,
+  "revoked": false,
+  "host": {
+    "effects": [
+      "read_source"
+    ],
+    "resources": [
+      {
+        "area": "source_read",
+        "name": "src"
+      }
+    ],
+    "max_timeout_ms": 1000,
+    "approval_required": false,
+    "isolation": []
+  },
+  "project": {
+    "effects": [
+      "read_source"
+    ],
+    "resources": [
+      {
+        "area": "source_read",
+        "name": "src"
+      }
+    ],
+    "max_timeout_ms": 1000,
+    "approval_required": false,
+    "isolation": []
+  },
+  "run": {
+    "effects": [
+      "read_source"
+    ],
+    "resources": [
+      {
+        "area": "source_read",
+        "name": "src"
+      }
+    ],
+    "max_timeout_ms": 1000,
+    "approval_required": false,
+    "isolation": []
+  },
+  "backend": {
+    "effects": [
+      "read_source"
+    ],
+    "resources": [
+      {
+        "area": "source_read",
+        "name": "src"
+      }
+    ],
+    "max_timeout_ms": 1000,
+    "approval_required": false,
+    "isolation": []
+  },
+  "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "configuration": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "run_id": "run:example",
+  "now_ms": 1
+}

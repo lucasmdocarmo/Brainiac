@@ -1,0 +1,56 @@
+{
+  "apiVersion": "brainiac-provider-live/v1",
+  "run": "run:anthropic-smoke",
+  "role": "implementer",
+  "ledgerRoot": "/absolute/host-private/anthropic-ledger",
+  "vaultRoot": "/absolute/host-private/provider-keys",
+  "excludedRoots": [
+    "/absolute/client-project",
+    "/absolute/run-workspaces",
+    "/absolute/evidence-store"
+  ],
+  "budget": {
+    "apiVersion": "brainiac-provider-budget/v1",
+    "roles": {
+      "implementer": [
+        {
+          "provider": "anthropic",
+          "model": "replace-with-explicit-model-id",
+          "tools": [
+            "structured_reply"
+          ]
+        }
+      ]
+    },
+    "allowFallback": false,
+    "limits": {
+      "maxTurns": 2,
+      "maxRequests": 2,
+      "maxConcurrency": 1,
+      "wallTimeMs": 120000,
+      "requestTimeMs": 60000,
+      "outputBytes": 32768,
+      "requestOutputBytes": 16384,
+      "observedTokens": null
+    }
+  },
+  "egress": {
+    "apiVersion": "brainiac-provider-egress/v1",
+    "mode": "offline",
+    "maxRequestBytes": 65536,
+    "destinations": [
+      {
+        "provider": "anthropic",
+        "endpoint": "https://api.anthropic.com/v1/messages",
+        "credential": "anthropic-key"
+      }
+    ]
+  },
+  "http": {
+    "apiVersion": "brainiac-provider-http/v1",
+    "maxOutputTokens": 1024,
+    "maxWireBytes": 262144,
+    "maxWireEvents": 1024,
+    "anthropicVersion": "2026-10-21"
+  }
+}

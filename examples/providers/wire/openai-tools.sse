@@ -1,0 +1,57 @@
+event: response.created
+data: {"type":"response.created","response":{"id":"resp_fixture","model":"test-model","status":"in_progress","output":[],"usage":null},"sequence_number":0}
+
+event: response.in_progress
+data: {"type":"response.in_progress","response":{"id":"resp_fixture","model":"test-model","status":"in_progress","output":[],"usage":null},"sequence_number":1}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","output_index":0,"item":{"id":"rs_fixture","type":"reasoning","summary":[]},"sequence_number":2}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","output_index":0,"item":{"id":"rs_fixture","type":"reasoning","summary":[],"encrypted_content":"opaque-fixture-ciphertext"},"sequence_number":3}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","output_index":1,"item":{"id":"fc_fixture","type":"function_call","call_id":"call_fixture","name":"brainiac_reply","arguments":"","status":"in_progress"},"sequence_number":4}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"{\"frame\":\"{","sequence_number":5}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"\\\"schema\\\":","sequence_number":6}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"\\\"brainiac-","sequence_number":7}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"reasoning/v","sequence_number":8}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"1\\\",\\\"body\\","sequence_number":9}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"\":{\\\"refusa","sequence_number":10}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"l\\\":{\\\"reas","sequence_number":11}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"on\\\":\\\"No a","sequence_number":12}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"uthorized o","sequence_number":13}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"peration — ","sequence_number":14}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","item_id":"fc_fixture","output_index":1,"delta":"ação\\\"}}}\"}","sequence_number":15}
+
+event: response.function_call_arguments.done
+data: {"type":"response.function_call_arguments.done","item_id":"fc_fixture","output_index":1,"arguments":"{\"frame\":\"{\\\"schema\\\":\\\"brainiac-reasoning/v1\\\",\\\"body\\\":{\\\"refusal\\\":{\\\"reason\\\":\\\"No authorized operation — ação\\\"}}}\"}","sequence_number":16}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","output_index":1,"item":{"id":"fc_fixture","type":"function_call","call_id":"call_fixture","name":"brainiac_reply","arguments":"{\"frame\":\"{\\\"schema\\\":\\\"brainiac-reasoning/v1\\\",\\\"body\\\":{\\\"refusal\\\":{\\\"reason\\\":\\\"No authorized operation — ação\\\"}}}\"}","status":"completed"},"sequence_number":17}
+
+event: response.completed
+data: {"type":"response.completed","response":{"id":"resp_fixture","model":"test-model","status":"completed","output":[{"id":"rs_fixture","type":"reasoning","summary":[],"encrypted_content":"opaque-fixture-ciphertext"},{"id":"fc_fixture","type":"function_call","call_id":"call_fixture","name":"brainiac_reply","arguments":"{\"frame\":\"{\\\"schema\\\":\\\"brainiac-reasoning/v1\\\",\\\"body\\\":{\\\"refusal\\\":{\\\"reason\\\":\\\"No authorized operation — ação\\\"}}}\"}","status":"completed"}],"usage":{"input_tokens":23,"output_tokens":17}},"sequence_number":18}
+

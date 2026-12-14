@@ -1,0 +1,32 @@
+# Build outputs
+/target/
+/build/
+/.build/
+# Local run data and secrets
+/.brainiac/state/
+/.brainiac/workspaces/
+/.brainiac/cache/
+/.brainiac/credentials/
+/.env
+/.env.*
+!/.env.example
+*.profraw
+*.profdata
+*.core
+.DS_Store
+
+# Python bytecode from the scripts in eng/
+__pycache__/
+*.pyc
+
+# Editors
+/.idea/
+/.vscode/
+*.swp
+
+# A coding agent's local files in this checkout (the kit itself is under kit/.claude/)
+/.claude/settings.local.json
+/.claude/progress.log
+
+# Local plan workspace (ledger, briefs)
+/.superpowers/

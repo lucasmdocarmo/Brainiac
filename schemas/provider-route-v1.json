@@ -1,0 +1,34 @@
+{
+  "$defs": {
+    "Tool": {
+      "enum": [
+        "action",
+        "structured_reply"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "model": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "tools": {
+      "items": {
+        "$ref": "#/$defs/Tool"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "provider",
+    "model",
+    "tools"
+  ],
+  "title": "Route",
+  "type": "object"
+}

@@ -1,0 +1,62 @@
+{
+  "apiVersion": "brainiac-feature-draft/v1",
+  "scope": [
+    "Add a bounded unsigned-decimal parser and focused tests."
+  ],
+  "nonGoals": [
+    "Do not add networking, storage or deployment behavior."
+  ],
+  "proposedConstraints": [
+    "Keep the parser interface consistent with existing project conventions."
+  ],
+  "requirements": [
+    {
+      "id": "requirement:decimal",
+      "description": "Parse nonempty decimal input with checked arithmetic and a caller-supplied maximum.",
+      "mandatory": true,
+      "userNeeds": [
+        "parse",
+        "reject"
+      ],
+      "assumptions": [
+        "error-api"
+      ],
+      "acceptance": [
+        {
+          "id": "AC-boundaries",
+          "given": "A maximum of 18446744073709551615 and decimal input strings.",
+          "when": "Parse 18446744073709551615, 18446744073709551616, leading zeros, an empty string and nondigits.",
+          "then": "Accept the maximum and leading zeros; reject overflow, empty input and nondigits.",
+          "method": "test",
+          "oracle": "Assert returned value or explicit failure for each input; compare without overflowing intermediate arithmetic."
+        },
+        {
+          "id": "AC-caller-limit",
+          "given": "A caller maximum of 9.",
+          "when": "Parse 9 and 10.",
+          "then": "Return 9 for the first input and explicit failure for the second.",
+          "method": "test",
+          "oracle": "Deterministic equality checks on success value and failure result."
+        }
+      ]
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "error-api",
+      "statement": "Assume malformed inputs return an optional empty value.",
+      "consequence": "The public error contract may conflict with the client's required diagnostics."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "error-details",
+      "question": "Must callers distinguish overflow from invalid syntax?",
+      "consequence": "Determines the public return type and compatibility requirements.",
+      "requirements": [
+        "requirement:decimal"
+      ]
+    }
+  ],
+  "projectChanges": []
+}

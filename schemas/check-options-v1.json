@@ -1,0 +1,95 @@
+{
+  "$defs": {
+    "Adapter": {
+      "enum": [
+        "cargo",
+        "cmake_ctest"
+      ],
+      "type": "string"
+    },
+    "Phase": {
+      "enum": [
+        "configure",
+        "build",
+        "test"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "type": "string"
+    },
+    "adapter": {
+      "$ref": "#/$defs/Adapter"
+    },
+    "apiVersion": {
+      "type": "string"
+    },
+    "arguments": {
+      "description": "Extra existing project arguments; no default optimization/language flags.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "buildDirectory": {
+      "type": "string"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "explicitTool": {
+      "description": "Explicit installed tool for a complete argument-array command.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "outputLimit": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "phase": {
+      "$ref": "#/$defs/Phase"
+    },
+    "preset": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "scratchDirectory": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    },
+    "timeoutMs": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "adapter",
+    "phase",
+    "dependencies",
+    "action",
+    "task",
+    "buildDirectory",
+    "scratchDirectory",
+    "timeoutMs",
+    "outputLimit",
+    "arguments"
+  ],
+  "title": "Options",
+  "type": "object"
+}

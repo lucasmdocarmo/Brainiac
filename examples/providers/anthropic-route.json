@@ -1,0 +1,7 @@
+{
+  "provider": "anthropic",
+  "model": "test-model",
+  "tools": [
+    "structured_reply"
+  ]
+}

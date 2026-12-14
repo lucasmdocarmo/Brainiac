@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "argv": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "buildDirectory": {
+      "type": "string"
+    },
+    "cwd": {
+      "type": "string"
+    },
+    "env": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "executable": {
+      "type": "string"
+    },
+    "executableSha256": {
+      "type": "string"
+    },
+    "isolation": {
+      "type": "string"
+    },
+    "outputLimit": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "scratchDirectory": {
+      "type": "string"
+    },
+    "sourceReads": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "timeoutMs": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "executable",
+    "executableSha256",
+    "argv",
+    "env",
+    "sourceReads",
+    "buildDirectory",
+    "scratchDirectory",
+    "cwd",
+    "timeoutMs",
+    "outputLimit",
+    "isolation"
+  ],
+  "title": "CommandSpec",
+  "type": "object"
+}

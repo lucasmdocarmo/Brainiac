@@ -1,0 +1,62 @@
+{
+  "$defs": {
+    "Tool": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "environment": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "readRoots": {
+      "description": "Immutable operator-maintained SDK/library directories or runtime files.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "rustChannel": {
+      "description": "Operator's installed-toolchain mapping, compared to the target pin.",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "tools": {
+      "additionalProperties": {
+        "$ref": "#/$defs/Tool"
+      },
+      "description": "Logical tool names resolve only to these pinned installed binaries.",
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "tools",
+    "readRoots",
+    "environment"
+  ],
+  "title": "Toolchain",
+  "type": "object"
+}

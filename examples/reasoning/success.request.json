@@ -1,0 +1,12 @@
+{
+  "apiVersion": "brainiac-reasoning-request/v1",
+  "run": "run:fixture",
+  "task": "task:parse",
+  "candidate": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "configuration": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "purpose": "act",
+  "prompt": "Inspect the selected parser source.",
+  "context": [
+    "Offline fixture data; no observed execution evidence."
+  ]
+}

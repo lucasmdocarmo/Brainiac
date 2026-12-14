@@ -1,0 +1,10 @@
+{
+  "apiVersion": "brainiac-reasoning-request/v1",
+  "run": "run:provider-example",
+  "task": "task:design",
+  "candidate": "0000000000000000000000000000000000000000000000000000000000000000",
+  "configuration": "1111111111111111111111111111111111111111111111111111111111111111",
+  "purpose": "act",
+  "prompt": "Return a refusal if this offline fixture has no authorized action.",
+  "context": []
+}

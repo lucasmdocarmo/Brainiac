@@ -1,0 +1,6 @@
+{
+  "actions": {
+    "build": "action:rust-build",
+    "behavior-tests": "action:rust-test"
+  }
+}

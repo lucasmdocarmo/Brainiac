@@ -1,0 +1,6 @@
+event: response.created
+data: {"type":"response.created","response":{"id":"resp_fixture","model":"test-model","status":"in_progress","output":[],"usage":null},"sequence_number":0}
+
+event: response.incomplete
+data: {"type":"response.incomplete","response":{"id":"resp_fixture","model":"test-model","status":"incomplete","output":[],"usage":{"input_tokens":5,"output_tokens":128}},"sequence_number":1}
+

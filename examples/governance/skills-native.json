@@ -1,0 +1,76 @@
+{
+  "apiVersion": "brainiac-skill-selection/v1",
+  "contextBytes": 16000,
+  "contextItems": 8,
+  "projectRules": {
+    "project-settings": "preserve",
+    "evidence": "native-results"
+  },
+  "packages": [
+    {
+      "id": "native.decomposition",
+      "version": "1.0.0",
+      "manifest": "skills/native/decomposition/skill.json",
+      "required": false,
+      "enabled": true,
+      "explicit": false,
+      "references": [],
+      "rules": {
+        "project-settings": "preserve",
+        "evidence": "native-results"
+      }
+    },
+    {
+      "id": "native.cpp",
+      "version": "1.0.0",
+      "manifest": "skills/native/cpp/skill.json",
+      "required": false,
+      "enabled": true,
+      "explicit": false,
+      "references": [],
+      "rules": {
+        "project-settings": "preserve",
+        "evidence": "native-results"
+      }
+    },
+    {
+      "id": "native.rust",
+      "version": "1.0.0",
+      "manifest": "skills/native/rust/skill.json",
+      "required": false,
+      "enabled": true,
+      "explicit": false,
+      "references": [],
+      "rules": {
+        "project-settings": "preserve",
+        "evidence": "native-results"
+      }
+    },
+    {
+      "id": "native.test-design",
+      "version": "1.0.0",
+      "manifest": "skills/native/test-design/skill.json",
+      "required": false,
+      "enabled": true,
+      "explicit": false,
+      "references": [],
+      "rules": {
+        "project-settings": "preserve",
+        "evidence": "native-results"
+      }
+    },
+    {
+      "id": "native.review",
+      "version": "1.0.0",
+      "manifest": "skills/native/review/skill.json",
+      "required": false,
+      "enabled": true,
+      "explicit": false,
+      "references": [],
+      "rules": {
+        "project-settings": "preserve",
+        "evidence": "native-results"
+      }
+    }
+  ]
+}

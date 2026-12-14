@@ -1,0 +1,410 @@
+{
+  "$defs": {
+    "Adapters": {
+      "additionalProperties": false,
+      "properties": {
+        "buildTest": {
+          "$ref": "#/$defs/BuildTest"
+        },
+        "reasoning": {
+          "$ref": "#/$defs/Reasoning"
+        }
+      },
+      "required": [
+        "buildTest",
+        "reasoning"
+      ],
+      "type": "object"
+    },
+    "Artifacts": {
+      "additionalProperties": false,
+      "properties": {
+        "required": {
+          "$ref": "#/$defs/Names"
+        }
+      },
+      "required": [
+        "required"
+      ],
+      "type": "object"
+    },
+    "Binding": {
+      "enum": [
+        "candidate-and-configuration-digest"
+      ],
+      "type": "string"
+    },
+    "BuildTest": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/Text"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "profile": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "required": [
+        "id",
+        "contract",
+        "profile"
+      ],
+      "type": "object"
+    },
+    "DirtyPolicy": {
+      "enum": [
+        "snapshot-with-exclusions",
+        "clean-only"
+      ],
+      "type": "string"
+    },
+    "Execution": {
+      "additionalProperties": false,
+      "properties": {
+        "concurrentMutations": {
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "repairLimit": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requiredIsolation": {
+          "$ref": "#/$defs/Names"
+        },
+        "wallTimeSeconds": {
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "workspace": {
+          "$ref": "#/$defs/Workspace"
+        }
+      },
+      "required": [
+        "workspace",
+        "concurrentMutations",
+        "repairLimit",
+        "wallTimeSeconds",
+        "requiredIsolation"
+      ],
+      "type": "object"
+    },
+    "Governance": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "skills": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    },
+    "Kind": {
+      "enum": [
+        "ProjectBlueprint"
+      ],
+      "type": "string"
+    },
+    "Metadata": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/Text"
+        },
+        "revision": {
+          "format": "uint32",
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "name",
+        "revision"
+      ],
+      "type": "object"
+    },
+    "Names": {
+      "items": {
+        "$ref": "#/$defs/Text"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "PerfPolicy": {
+      "enum": [
+        "only-when-required"
+      ],
+      "type": "string"
+    },
+    "Permission": {
+      "enum": [
+        "deny",
+        "approval",
+        "allow"
+      ],
+      "type": "string"
+    },
+    "Policy": {
+      "additionalProperties": false,
+      "properties": {
+        "dependencyInstallation": {
+          "$ref": "#/$defs/Permission"
+        },
+        "deployment": {
+          "$ref": "#/$defs/Permission"
+        },
+        "network": {
+          "$ref": "#/$defs/Permission"
+        },
+        "processSourceAccess": {
+          "$ref": "#/$defs/SourceAccess"
+        },
+        "processWritablePaths": {
+          "$ref": "#/$defs/Names"
+        },
+        "remotePublication": {
+          "$ref": "#/$defs/Permission"
+        },
+        "requestedEffects": {
+          "$ref": "#/$defs/Names"
+        },
+        "sourcePatchPaths": {
+          "$ref": "#/$defs/Names"
+        }
+      },
+      "required": [
+        "requestedEffects",
+        "network",
+        "dependencyInstallation",
+        "remotePublication",
+        "deployment",
+        "sourcePatchPaths",
+        "processWritablePaths",
+        "processSourceAccess"
+      ],
+      "type": "object"
+    },
+    "Preserve": {
+      "enum": [
+        "preserve-project"
+      ],
+      "type": "string"
+    },
+    "Project": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "dirtyTreePolicy": {
+              "$ref": "#/$defs/DirtyPolicy"
+            },
+            "language": {
+              "const": "cpp",
+              "type": "string"
+            },
+            "newProjectDefaultStandard": {
+              "$ref": "#/$defs/Text"
+            },
+            "root": {
+              "$ref": "#/$defs/Text"
+            },
+            "toolchainPolicy": {
+              "$ref": "#/$defs/Preserve"
+            }
+          },
+          "required": [
+            "language",
+            "root",
+            "toolchainPolicy",
+            "dirtyTreePolicy",
+            "newProjectDefaultStandard"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "dirtyTreePolicy": {
+              "$ref": "#/$defs/DirtyPolicy"
+            },
+            "editionPolicy": {
+              "$ref": "#/$defs/Preserve"
+            },
+            "language": {
+              "const": "rust",
+              "type": "string"
+            },
+            "msrvPolicy": {
+              "$ref": "#/$defs/Preserve"
+            },
+            "root": {
+              "$ref": "#/$defs/Text"
+            },
+            "toolchainPolicy": {
+              "$ref": "#/$defs/Preserve"
+            }
+          },
+          "required": [
+            "language",
+            "root",
+            "toolchainPolicy",
+            "dirtyTreePolicy",
+            "editionPolicy",
+            "msrvPolicy"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "Reasoning": {
+      "additionalProperties": false,
+      "properties": {
+        "contract": {
+          "$ref": "#/$defs/Text"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "required": [
+        "id",
+        "contract"
+      ],
+      "type": "object"
+    },
+    "SourceAccess": {
+      "enum": [
+        "read-only-unless-separately-granted"
+      ],
+      "type": "string"
+    },
+    "Text": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "Verification": {
+      "additionalProperties": false,
+      "properties": {
+        "evidenceBinding": {
+          "$ref": "#/$defs/Binding"
+        },
+        "performance": {
+          "$ref": "#/$defs/PerfPolicy"
+        },
+        "required": {
+          "$ref": "#/$defs/Names"
+        }
+      },
+      "required": [
+        "required",
+        "evidenceBinding",
+        "performance"
+      ],
+      "type": "object"
+    },
+    "Version": {
+      "enum": [
+        "brainiac/v1"
+      ],
+      "type": "string"
+    },
+    "Workflow": {
+      "additionalProperties": false,
+      "properties": {
+        "definition": {
+          "$ref": "#/$defs/Text"
+        },
+        "id": {
+          "$ref": "#/$defs/Text"
+        },
+        "version": {
+          "$ref": "#/$defs/Text"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "definition"
+      ],
+      "type": "object"
+    },
+    "Workspace": {
+      "enum": [
+        "isolated"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapters": {
+      "$ref": "#/$defs/Adapters"
+    },
+    "apiVersion": {
+      "$ref": "#/$defs/Version"
+    },
+    "artifacts": {
+      "$ref": "#/$defs/Artifacts"
+    },
+    "execution": {
+      "$ref": "#/$defs/Execution"
+    },
+    "governance": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Governance"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "kind": {
+      "$ref": "#/$defs/Kind"
+    },
+    "metadata": {
+      "$ref": "#/$defs/Metadata"
+    },
+    "policy": {
+      "$ref": "#/$defs/Policy"
+    },
+    "project": {
+      "$ref": "#/$defs/Project"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    },
+    "workflow": {
+      "$ref": "#/$defs/Workflow"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "metadata",
+    "project",
+    "workflow",
+    "adapters",
+    "execution",
+    "policy",
+    "verification",
+    "artifacts"
+  ],
+  "title": "ProjectBlueprint",
+  "type": "object"
+}

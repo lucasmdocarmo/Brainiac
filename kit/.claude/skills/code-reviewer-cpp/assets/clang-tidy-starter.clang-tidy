@@ -1,0 +1,108 @@
+# ============================================================================
+# Starter .clang-tidy for a project that has none. This is the kit's only
+# starter configuration: .claude/skills/cpp-build-tooling refers to this file.
+# The repo's own .clang-tidy always wins.
+#
+# Every check name and option below is in the clang-tidy 23.1 check list
+# (releases.llvm.org/23.1.0/tools/clang/tools/extra/docs/clang-tidy/checks/list.html)
+# and in the current list (clang.llvm.org/extra/clang-tidy/checks/list.html),
+# and the file passed `clang-tidy --verify-config` on clang-tidy trunk
+# (24.0.0git) on 2026-11-26. Re-run `clang-tidy --verify-config` with the
+# clang-tidy version the project uses.
+#
+# Families are switched on by name; nothing is enabled with "*", which would
+# also turn on families written for one code base (abseil-, android-,
+# fuchsia-, google-, llvm-, ...) and every check a future release adds.
+# The globs are processed in order, so the removals come after the families.
+#
+# Enabled: bugprone / cert / clang-analyzer / concurrency / cppcoreguidelines /
+# misc / modernize / performance / portability / readability.
+# Removed, because they report a style choice rather than a defect:
+#
+#   bugprone-easily-swappable-parameters    -- flags functions with adjacent
+#     parameters of the same or convertible types; revisit after the
+#     API-design pass.
+#   bugprone-throwing-static-initialization,
+#   cert-err58-cpp (alias of the former)    -- flags every static or
+#     thread_local variable whose initializer may throw, which includes most
+#     globals of class type such as a namespace-scope std::string.
+#   cppcoreguidelines-avoid-magic-numbers (alias),
+#   readability-magic-numbers               -- reports integer and floating
+#     point literals used directly in code (a few small values are ignored
+#     by default); noisy on code with unit conversions or protocol constants.
+#   misc-non-private-member-variables-in-classes,
+#   cppcoreguidelines-non-private-member-variables-in-classes (alias)
+#                                            -- reports every non-private data
+#     member of a class that also has member functions.
+#   cppcoreguidelines-pro-bounds-pointer-arithmetic,
+#   cppcoreguidelines-pro-type-reinterpret-cast
+#                                            -- legitimate in low-level and
+#     systems code; re-enable per-directory (NOLINTBEGIN/END, or a nested
+#     .clang-tidy) for the parts of the codebase that should stay high-level.
+#   modernize-use-trailing-return-type      -- style only.
+#   portability-avoid-pragma-once           -- flags every `#pragma once`;
+#     keep it off unless the project has chosen #include guards.
+#   readability-identifier-length           -- reports variable names shorter
+#     than three characters (x, y, id) by default.
+#   readability-uppercase-literal-suffix,
+#   cert-dcl16-c (alias of the former)      -- style only.
+#
+# A check and its alias are separate names: disabling only one leaves the
+# other reporting, so both are listed. Other alias pairs that stay enabled
+# here (for example modernize-avoid-c-arrays and
+# cppcoreguidelines-avoid-c-arrays) report the same finding under two names.
+#
+# No naming convention is set: readability-identifier-naming reports nothing
+# until the project gives it options, and a starter file must not impose a
+# style on a project that has none (.claude/rules/coding-style.md: the repo's
+# existing style is the rule).
+#
+# modernize-* follows the newest standard clang-tidy knows; a suggestion for
+# a feature newer than the project's standard is disabled, not applied.
+#
+# HeaderFilterRegex '.*' reports findings in every non-system header, which
+# includes dependencies fetched into the build tree. Narrow it to the
+# project's own directories, for example '.*/(include|src|tests)/.*'.
+#
+# WarningsAsErrors is empty so a first run only reports. For a CI gate, list
+# the bug-finding families there, for example
+# 'bugprone-*,cert-*,clang-analyzer-*,concurrency-*,performance-*'
+# (see .claude/skills/cpp-build-tooling/references/static-analysis-and-format.md).
+#
+# The CheckOptions mapping form needs clang-tidy 15 or later.
+# ============================================================================
+---
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  concurrency-*,
+  cppcoreguidelines-*,
+  misc-*,
+  modernize-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-throwing-static-initialization,
+  -cert-err58-cpp,
+  -cert-dcl16-c,
+  -cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-non-private-member-variables-in-classes,
+  -cppcoreguidelines-pro-bounds-pointer-arithmetic,
+  -cppcoreguidelines-pro-type-reinterpret-cast,
+  -misc-non-private-member-variables-in-classes,
+  -modernize-use-trailing-return-type,
+  -portability-avoid-pragma-once,
+  -readability-identifier-length,
+  -readability-magic-numbers,
+  -readability-uppercase-literal-suffix
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*'
+FormatStyle: file
+
+CheckOptions:
+  # false: do not report std::move of a trivially copyable type that has no move constructor
+  performance-move-const-arg.CheckTriviallyCopyableMove: 'false'

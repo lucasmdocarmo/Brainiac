@@ -1,0 +1,4 @@
+{
+  "script": "{\"apiVersion\":\"brainiac-script/v1\",\"name\":\"independent-review\",\"steps\":[{\"request\":\"0000000000000000000000000000000000000000000000000000000000000000\",\"output\":\"{\\\"schema\\\":\\\"brainiac-reasoning/v1\\\",\\\"body\\\":{\\\"review_draft\\\":{\\\"summary\\\":\\\"Inspect the exact candidate and supplied test evidence.\\\",\\\"findings\\\":[{\\\"id\\\":\\\"F1\\\",\\\"path\\\":\\\"parser/src/lib.rs\\\",\\\"line\\\":1,\\\"description\\\":\\\"Confirm caller-selected bounds are enforced before returning a value.\\\",\\\"recommendation\\\":\\\"Verify the bound check and the matching acceptance test.\\\"}],\\\"uncertainty\\\":[]}}}\"}]}",
+  "timeout_ms": 1000
+}

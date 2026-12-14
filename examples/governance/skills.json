@@ -1,0 +1,24 @@
+{
+  "apiVersion": "brainiac-skill-selection/v1",
+  "contextBytes": 16000,
+  "contextItems": 16,
+  "projectRules": {
+    "ownership": "explicit"
+  },
+  "packages": [
+    {
+      "id": "review.fixture",
+      "version": "1.0.0",
+      "manifest": "skills/review/skill.json",
+      "required": true,
+      "enabled": true,
+      "explicit": false,
+      "references": [
+        "checks.md"
+      ],
+      "rules": {
+        "ownership": "explicit"
+      }
+    }
+  ]
+}

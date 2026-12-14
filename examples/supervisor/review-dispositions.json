@@ -1,0 +1,9 @@
+{
+  "receipt": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dispositions": [
+    {
+      "finding": "F1",
+      "rationale": "False-positive example: replace with the concrete source and test evidence supporting dismissal."
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<!-- brainiac:begin: written by Brainiac; a kit upgrade replaces this section, so edit outside it -->
+## BRAINIAC
+
+This repo follows **Brainiac** for {{LANGUAGE}}. Its rules are in `.claude/brainiac/BRAINIAC.md` and, for the
+language, in {{LANGUAGE_FILES}}: read them before changing code. Skills live in
+`.claude/skills/<name>/SKILL.md` (read the one that matches the task); Claude Code also loads the agents,
+commands, rules and hooks in `.claude/`.
+
+{{VERIFY}}
+
+**Git: never run any git command (read-only included), commit, push or open a PR without the user's explicit
+authorization for that specific action.** Details in BRAINIAC.md, "Git: never without explicit authorization". No
+Claude API or Claude Console billing, and no other paid model usage. Nothing is published, uploaded or installed
+outside the repo without the user.
+
+**Precedence:** the rest of this file is this repo's own rules. Where it differs from BRAINIAC.md, a kit rule or a kit
+skill, it wins, except the Brainiac safety rules (secrets, git authorization, Claude API billing, publishing,
+installing and machine-wide state, logging of personal data, destructive commands), which apply unless the user
+decides otherwise.
+<!-- brainiac:end -->

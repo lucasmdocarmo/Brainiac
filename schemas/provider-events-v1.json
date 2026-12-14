@@ -1,0 +1,300 @@
+{
+  "$defs": {
+    "End": {
+      "enum": [
+        "completed",
+        "tool_calls",
+        "refused",
+        "failed"
+      ],
+      "type": "string"
+    },
+    "ErrorClass": {
+      "enum": [
+        "rate_limited",
+        "unavailable",
+        "authentication",
+        "invalid_request",
+        "disconnected"
+      ],
+      "type": "string"
+    },
+    "Event": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "const": "start",
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "provider": {
+              "type": "string"
+            },
+            "request": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "request",
+            "provider",
+            "model"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "const": "reasoning_state",
+              "type": "string"
+            },
+            "state": {
+              "$ref": "#/$defs/ReasoningState"
+            }
+          },
+          "required": [
+            "event",
+            "state"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "delta": {
+              "type": "string"
+            },
+            "event": {
+              "const": "text",
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "const": "tool_start",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            },
+            "tool": {
+              "$ref": "#/$defs/Tool"
+            }
+          },
+          "required": [
+            "event",
+            "id",
+            "tool"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "delta": {
+              "type": "string"
+            },
+            "event": {
+              "const": "tool_delta",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "id",
+            "delta"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "const": "tool_end",
+              "type": "string"
+            },
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "id"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "const": "usage",
+              "type": "string"
+            },
+            "usage": {
+              "$ref": "#/$defs/Usage"
+            }
+          },
+          "required": [
+            "event",
+            "usage"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "const": "refusal",
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "reason"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "class": {
+              "$ref": "#/$defs/ErrorClass"
+            },
+            "event": {
+              "const": "error",
+              "type": "string"
+            }
+          },
+          "required": [
+            "event",
+            "class"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "event": {
+              "const": "end",
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/$defs/End"
+            }
+          },
+          "required": [
+            "event",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ReasoningState": {
+      "additionalProperties": false,
+      "description": "Opaque provider state only; no readable chain of thought or execution authority.",
+      "properties": {
+        "beforeCall": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "encryptedContent": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "encryptedContent",
+        "beforeCall"
+      ],
+      "type": "object"
+    },
+    "Tool": {
+      "enum": [
+        "action",
+        "structured_reply"
+      ],
+      "type": "string"
+    },
+    "Usage": {
+      "additionalProperties": false,
+      "properties": {
+        "costMicrounits": {
+          "description": "Provider-observed cost only. No local price or inferred conversion.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inputTokens": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "outputTokens": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Offline conformance transport. This type cannot connect to a provider.",
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "events": {
+      "items": {
+        "$ref": "#/$defs/Event"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "events"
+  ],
+  "title": "Fixture",
+  "type": "object"
+}

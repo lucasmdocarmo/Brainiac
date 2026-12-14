@@ -1,0 +1,316 @@
+{
+  "$defs": {
+    "Budget": {
+      "additionalProperties": false,
+      "properties": {
+        "maxAttempts": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wallTimeSeconds": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "wallTimeSeconds",
+        "maxAttempts"
+      ],
+      "type": "object"
+    },
+    "Check": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "requirement": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "acceptance"
+      ],
+      "type": "object"
+    },
+    "Diff": {
+      "additionalProperties": false,
+      "properties": {
+        "added": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "changed": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "contextChanged": {
+          "type": "boolean"
+        },
+        "invalidated": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "removed": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "retainedDefinitions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "added",
+        "removed",
+        "changed",
+        "invalidated",
+        "retainedDefinitions",
+        "contextChanged"
+      ],
+      "type": "object"
+    },
+    "Draft": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "type": "string"
+        },
+        "tasks": {
+          "items": {
+            "$ref": "#/$defs/Task"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "tasks"
+      ],
+      "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "previous": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "specification": {
+          "type": "string"
+        },
+        "task": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "id",
+        "task",
+        "specification",
+        "reason",
+        "evidence",
+        "skills"
+      ],
+      "type": "object"
+    },
+    "Output": {
+      "enum": [
+        "design",
+        "patch",
+        "check-results",
+        "review"
+      ],
+      "type": "string"
+    },
+    "Role": {
+      "enum": [
+        "designer",
+        "implementer",
+        "tester",
+        "reviewer"
+      ],
+      "type": "string"
+    },
+    "Task": {
+      "additionalProperties": false,
+      "properties": {
+        "budget": {
+          "$ref": "#/$defs/Budget"
+        },
+        "checks": {
+          "items": {
+            "$ref": "#/$defs/Check"
+          },
+          "type": "array"
+        },
+        "dependsOn": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "requiredOutputs": {
+          "items": {
+            "$ref": "#/$defs/Output"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "role": {
+          "$ref": "#/$defs/Role"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "role",
+        "dependsOn",
+        "budget",
+        "requiredOutputs",
+        "requirements",
+        "checks"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "candidate": {
+      "type": "string"
+    },
+    "configuration": {
+      "type": "string"
+    },
+    "diff": {
+      "$ref": "#/$defs/Diff"
+    },
+    "graph": {
+      "$ref": "#/$defs/Draft"
+    },
+    "input": {
+      "$ref": "#/$defs/Input"
+    },
+    "order": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "preparation": {
+      "type": "string"
+    },
+    "protectedConstraints": true,
+    "repairLimit": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "requiredChecks": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array",
+      "uniqueItems": true
+    },
+    "revision": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "run": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "string"
+    },
+    "skillLock": {
+      "type": "string"
+    },
+    "wallTimeSeconds": {
+      "format": "uint32",
+      "minimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "schema",
+    "input",
+    "revision",
+    "run",
+    "candidate",
+    "configuration",
+    "preparation",
+    "skillLock",
+    "protectedConstraints",
+    "requiredChecks",
+    "wallTimeSeconds",
+    "repairLimit",
+    "graph",
+    "order",
+    "diff"
+  ],
+  "title": "Plan",
+  "type": "object"
+}

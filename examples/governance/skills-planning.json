@@ -1,0 +1,7 @@
+{
+  "apiVersion": "brainiac-skill-selection/v1",
+  "contextBytes": 16000,
+  "contextItems": 16,
+  "projectRules": {},
+  "packages": []
+}

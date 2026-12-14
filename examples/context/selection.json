@@ -1,0 +1,20 @@
+{
+  "apiVersion": "brainiac-context-selection/v1",
+  "run": "run:feature",
+  "task": "task:implement",
+  "candidate": "0000000000000000000000000000000000000000000000000000000000000000",
+  "configuration": "1111111111111111111111111111111111111111111111111111111111111111",
+  "maxBytes": 8000,
+  "maxItems": 4,
+  "items": [
+    {
+      "source": {
+        "kind": "file",
+        "path": "src/parser.cpp"
+      },
+      "reason": "Inspect the implementation of the selected parser feature",
+      "required": true,
+      "maxBytes": 4096
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$defs": {
+    "Destination": {
+      "additionalProperties": false,
+      "properties": {
+        "credential": {
+          "description": "Single private-file name, never credential bytes or an environment name.",
+          "type": "string"
+        },
+        "endpoint": {
+          "description": "Exact canonical HTTPS URL; no userinfo, port override, query or redirect.",
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "endpoint",
+        "credential"
+      ],
+      "type": "object"
+    },
+    "Mode": {
+      "enum": [
+        "offline",
+        "no_egress",
+        "live"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "destinations": {
+      "items": {
+        "$ref": "#/$defs/Destination"
+      },
+      "type": "array"
+    },
+    "maxRequestBytes": {
+      "description": "Entire reasoning request is the allowed data class; byte limit is explicit.",
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "mode": {
+      "$ref": "#/$defs/Mode"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "mode",
+    "maxRequestBytes",
+    "destinations"
+  ],
+  "title": "Config",
+  "type": "object"
+}

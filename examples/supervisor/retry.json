@@ -1,0 +1,6 @@
+{
+  "sequence": 3,
+  "task": "task:design",
+  "failure": "authority",
+  "reason": "The operator has supplied a current grant for the exact action."
+}

@@ -1,0 +1,8 @@
+{
+  "issuer": "operator",
+  "reviewer_session": "review-session-1",
+  "implementer_session": "implementation-session-1",
+  "request": "0000000000000000000000000000000000000000000000000000000000000000",
+  "expires_ms": 0,
+  "disposition": "0000000000000000000000000000000000000000000000000000000000000000"
+}

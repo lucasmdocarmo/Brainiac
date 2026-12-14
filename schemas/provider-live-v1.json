@@ -1,0 +1,264 @@
+{
+  "$defs": {
+    "Config": {
+      "additionalProperties": false,
+      "properties": {
+        "allowFallback": {
+          "type": "boolean"
+        },
+        "apiVersion": {
+          "type": "string"
+        },
+        "limits": {
+          "$ref": "#/$defs/Limits"
+        },
+        "roles": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/$defs/Route"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "roles",
+        "allowFallback",
+        "limits"
+      ],
+      "type": "object"
+    },
+    "Config2": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "type": "string"
+        },
+        "destinations": {
+          "items": {
+            "$ref": "#/$defs/Destination"
+          },
+          "type": "array"
+        },
+        "maxRequestBytes": {
+          "description": "Entire reasoning request is the allowed data class; byte limit is explicit.",
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "mode": {
+          "$ref": "#/$defs/Mode"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "mode",
+        "maxRequestBytes",
+        "destinations"
+      ],
+      "type": "object"
+    },
+    "Destination": {
+      "additionalProperties": false,
+      "properties": {
+        "credential": {
+          "description": "Single private-file name, never credential bytes or an environment name.",
+          "type": "string"
+        },
+        "endpoint": {
+          "description": "Exact canonical HTTPS URL; no userinfo, port override, query or redirect.",
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "provider",
+        "endpoint",
+        "credential"
+      ],
+      "type": "object"
+    },
+    "Limits": {
+      "additionalProperties": false,
+      "properties": {
+        "maxConcurrency": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxRequests": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxTurns": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "observedTokens": {
+          "description": "Stops future dispatch at observed usage; cannot cap delayed provider billing.",
+          "format": "uint64",
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "outputBytes": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requestOutputBytes": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "requestTimeMs": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "wallTimeMs": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "maxTurns",
+        "maxRequests",
+        "maxConcurrency",
+        "wallTimeMs",
+        "requestTimeMs",
+        "outputBytes",
+        "requestOutputBytes"
+      ],
+      "type": "object"
+    },
+    "Mode": {
+      "enum": [
+        "offline",
+        "no_egress",
+        "live"
+      ],
+      "type": "string"
+    },
+    "Options": {
+      "additionalProperties": false,
+      "properties": {
+        "anthropicVersion": {
+          "type": "string"
+        },
+        "apiVersion": {
+          "type": "string"
+        },
+        "maxOutputTokens": {
+          "format": "uint32",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxWireBytes": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "maxWireEvents": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "maxOutputTokens",
+        "maxWireBytes",
+        "maxWireEvents",
+        "anthropicVersion"
+      ],
+      "type": "object"
+    },
+    "Route": {
+      "additionalProperties": false,
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "tools": {
+          "items": {
+            "$ref": "#/$defs/Tool"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "provider",
+        "model",
+        "tools"
+      ],
+      "type": "object"
+    },
+    "Tool": {
+      "enum": [
+        "action",
+        "structured_reply"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "budget": {
+      "$ref": "#/$defs/Config"
+    },
+    "egress": {
+      "$ref": "#/$defs/Config2"
+    },
+    "excludedRoots": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "http": {
+      "$ref": "#/$defs/Options"
+    },
+    "ledgerRoot": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "run": {
+      "type": "string"
+    },
+    "vaultRoot": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "run",
+    "role",
+    "ledgerRoot",
+    "vaultRoot",
+    "excludedRoots",
+    "budget",
+    "egress",
+    "http"
+  ],
+  "title": "LiveConfig",
+  "type": "object"
+}

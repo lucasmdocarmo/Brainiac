@@ -1,0 +1,29 @@
+{
+  "proposal": {
+    "id": "action:example",
+    "task": "task:example",
+    "run": "run:example",
+    "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "operation": {
+      "inspect/v1": {
+        "paths": [
+          "src/main.rs"
+        ]
+      }
+    },
+    "effects": [
+      "read_source"
+    ]
+  },
+  "configuration": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "tool": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+  "artifact": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+  "environment": "local",
+  "resources": [
+    {
+      "area": "source_read",
+      "name": "src/main.rs"
+    }
+  ],
+  "timeout_ms": 500
+}

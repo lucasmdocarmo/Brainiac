@@ -1,0 +1,3 @@
+event: error
+data: {"type":"error","code":"rate_limit_exceeded","message":"fixture diagnostic intentionally not returned","sequence_number":0}
+

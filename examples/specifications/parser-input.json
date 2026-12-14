@@ -1,0 +1,26 @@
+{
+  "apiVersion": "brainiac-feature-input/v1",
+  "id": "spec:bounded-parser",
+  "project": "project:parser",
+  "task": "task:specify",
+  "revision": 1,
+  "request": "Add a bounded unsigned-decimal parser. Reject malformed text and values above the caller limit. Preserve the existing project settings.",
+  "needs": [
+    {
+      "id": "parse",
+      "statement": "Parse decimal digits into an unsigned 64-bit value."
+    },
+    {
+      "id": "reject",
+      "statement": "Reject malformed input, overflow and values above the caller limit."
+    }
+  ],
+  "nonGoals": [
+    "No networking, storage or deployment changes."
+  ],
+  "constraints": [
+    "Preserve the existing language standard and error-handling conventions."
+  ],
+  "questions": [],
+  "skills": []
+}

@@ -1,0 +1,73 @@
+{
+  "$defs": {
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "checks": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "checks"
+      ],
+      "type": "object"
+    },
+    "Risk": {
+      "enum": [
+        "docs_only",
+        "standard",
+        "elevated"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "optionalChecks": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "performanceRequired": {
+      "type": "boolean"
+    },
+    "requirements": {
+      "items": {
+        "$ref": "#/$defs/Requirement"
+      },
+      "type": "array"
+    },
+    "risk": {
+      "$ref": "#/$defs/Risk"
+    },
+    "toolchain": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "id",
+    "risk",
+    "toolchain",
+    "requirements",
+    "optionalChecks",
+    "performanceRequired"
+  ],
+  "title": "Profile",
+  "type": "object"
+}

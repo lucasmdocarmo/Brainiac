@@ -1,0 +1,57 @@
+{
+  "$defs": {
+    "Purpose": {
+      "enum": [
+        "specify",
+        "plan",
+        "act",
+        "review"
+      ],
+      "type": "string"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "candidate": {
+      "type": "string"
+    },
+    "configuration": {
+      "type": "string"
+    },
+    "context": {
+      "description": "Host-selected, inert context. Selection and evidence verification belong\nto the supervisor; model text never establishes an observed check result.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "purpose": {
+      "$ref": "#/$defs/Purpose"
+    },
+    "run": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "run",
+    "task",
+    "candidate",
+    "configuration",
+    "purpose",
+    "prompt",
+    "context"
+  ],
+  "title": "Request",
+  "type": "object"
+}

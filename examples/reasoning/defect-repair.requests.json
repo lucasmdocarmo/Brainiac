@@ -1,0 +1,29 @@
+{
+  "apiVersion": "brainiac-reasoning-requests/v1",
+  "requests": [
+    {
+      "apiVersion": "brainiac-reasoning-request/v1",
+      "run": "run:fixture",
+      "task": "task:parse",
+      "candidate": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "configuration": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "purpose": "act",
+      "prompt": "Propose the initial parser candidate from the supplied offline fixture.",
+      "context": [
+        "Offline fixture data; no observed execution evidence."
+      ]
+    },
+    {
+      "apiVersion": "brainiac-reasoning-request/v1",
+      "run": "run:fixture",
+      "task": "task:parse",
+      "candidate": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "configuration": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "purpose": "act",
+      "prompt": "Propose a repair for the supplied synthetic boundary failure.",
+      "context": [
+        "Synthetic test observation, not executed evidence: parse_bounded(\"18446744073709551615\", u64::MAX) returned None."
+      ]
+    }
+  ]
+}

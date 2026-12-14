@@ -1,0 +1,28 @@
+{
+  "apiVersion": "brainiac-provider/v1",
+  "events": [
+    {
+      "event": "start",
+      "request": "4fe778dd97153582d872ec412cd90bd8f74e48c898c1f695222d3cd721e34114",
+      "provider": "offline-fixture",
+      "model": "contract-fixture"
+    },
+    {
+      "event": "usage",
+      "usage": {
+        "inputTokens": null,
+        "outputTokens": null,
+        "costMicrounits": null,
+        "currency": null
+      }
+    },
+    {
+      "event": "refusal",
+      "reason": "This fixture supplies no execution authority."
+    },
+    {
+      "event": "end",
+      "reason": "refused"
+    }
+  ]
+}

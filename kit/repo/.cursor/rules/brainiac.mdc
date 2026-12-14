@@ -1,0 +1,17 @@
+---
+description: Brainiac (C++ and Rust) rules and routing for this repo
+globs:
+alwaysApply: true
+---
+
+# Brainiac
+
+Follow `AGENTS.md` at the repo root: it is canonical, holds this repo's own rules, and its BRAINIAC section says how to
+verify a change. Then `.claude/brainiac/BRAINIAC.md` (the rules for every repo) and the language file beside it
+(`cpp.md`, `rust.md`). Where AGENTS.md differs from a Brainiac file or a skill, AGENTS.md wins, except the Brainiac
+safety rules.
+
+**Git: never run any git command (read-only included), commit, push or open a PR without the
+user's explicit authorization for that specific action.**
+
+Routing: read the matching skill under `.claude/skills/<name>/SKILL.md` before working on a concern.

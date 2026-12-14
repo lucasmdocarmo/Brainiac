@@ -1,0 +1,52 @@
+{
+  "apiVersion": "brainiac-skill/v1",
+  "id": "native.rust",
+  "version": "1.0.0",
+  "entrypoint": "SKILL.md",
+  "references": [],
+  "dependencies": [],
+  "applicability": {
+    "languages": [
+      "rust"
+    ],
+    "tasks": [
+      "feature",
+      "defect"
+    ],
+    "roles": [
+      "planner",
+      "implementer",
+      "tester",
+      "reviewer"
+    ]
+  },
+  "requestedTools": [
+    {
+      "id": "inspect",
+      "contract": "1"
+    },
+    {
+      "id": "patch",
+      "contract": "1"
+    },
+    {
+      "id": "check",
+      "contract": "1"
+    }
+  ],
+  "expectedOutputs": [
+    {
+      "kind": "design",
+      "contract": "1"
+    },
+    {
+      "kind": "patch",
+      "contract": "1"
+    }
+  ],
+  "provenance": {
+    "author": "Brainiac",
+    "source": "original native engineering procedures",
+    "reuse": "original"
+  }
+}

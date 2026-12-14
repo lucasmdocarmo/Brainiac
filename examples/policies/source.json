@@ -1,0 +1,5 @@
+{
+  "apiVersion": "brainiac-snapshot-policy/v1",
+  "include": ["src", "include", "tests", "Cargo.toml", "Cargo.lock", ".cargo", "rust-toolchain.toml", "CMakeLists.txt", "CMakePresets.json", "cmake", "build.rs"],
+  "exclude": []
+}

@@ -1,0 +1,15 @@
+{
+  "apiVersion": "brainiac-check-options/v1",
+  "adapter": "cargo",
+  "phase": "build",
+  "dependencies": [],
+  "action": "action:rust-build",
+  "task": "task:parser",
+  "buildDirectory": "rust-build",
+  "scratchDirectory": "rust-build",
+  "timeoutMs": 30000,
+  "outputLimit": 65536,
+  "preset": null,
+  "arguments": [],
+  "explicitTool": null
+}

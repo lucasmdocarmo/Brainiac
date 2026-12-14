@@ -1,0 +1,22 @@
+{
+  "apiVersion": "brainiac-skill/v1",
+  "id": "review.fixture",
+  "version": "1.0.0",
+  "entrypoint": "SKILL.md",
+  "references": [
+    {"path": "checks.md", "references": []}
+  ],
+  "dependencies": [],
+  "applicability": {
+    "languages": ["cpp", "rust"],
+    "tasks": ["feature", "defect"],
+    "roles": ["reviewer"]
+  },
+  "requestedTools": [{"id": "inspect", "contract": "1"}],
+  "expectedOutputs": [{"kind": "review", "contract": "1"}],
+  "provenance": {
+    "author": "Brainiac",
+    "source": "original fixture",
+    "reuse": "original"
+  }
+}

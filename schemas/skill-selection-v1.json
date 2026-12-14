@@ -1,0 +1,88 @@
+{
+  "$defs": {
+    "Entry": {
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "explicit": {
+          "type": "boolean"
+        },
+        "id": {
+          "type": "string"
+        },
+        "manifest": {
+          "type": "string"
+        },
+        "references": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "rules": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "manifest",
+        "required",
+        "enabled",
+        "explicit",
+        "references",
+        "rules"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "contextBytes": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "contextItems": {
+      "format": "uint",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "packages": {
+      "items": {
+        "$ref": "#/$defs/Entry"
+      },
+      "type": "array"
+    },
+    "projectRules": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "contextBytes",
+    "contextItems",
+    "projectRules",
+    "packages"
+  ],
+  "title": "Config",
+  "type": "object"
+}

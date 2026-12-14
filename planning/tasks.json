@@ -1,0 +1,3533 @@
+{
+  "schema_version": "brainiac-backlog/v2",
+  "product": "Brainiac",
+  "status": "in_progress",
+  "date": "2026-12-14",
+  "requirements": [
+    {
+      "id": "BR-01",
+      "title": "Native CLI and reusable core"
+    },
+    {
+      "id": "BR-02",
+      "title": "C++ and Rust target projects"
+    },
+    {
+      "id": "BR-03",
+      "title": "Project discovery"
+    },
+    {
+      "id": "BR-04",
+      "title": "Feature specification and traceability"
+    },
+    {
+      "id": "BR-05",
+      "title": "Architecture, design, and PoCs"
+    },
+    {
+      "id": "BR-06",
+      "title": "Declarative Blueprints"
+    },
+    {
+      "id": "BR-07",
+      "title": "Workflows and scheduling"
+    },
+    {
+      "id": "BR-08",
+      "title": "Agent roles and collaboration"
+    },
+    {
+      "id": "BR-09",
+      "title": "Authorized action execution"
+    },
+    {
+      "id": "BR-10",
+      "title": "Workspace and process isolation"
+    },
+    {
+      "id": "BR-11",
+      "title": "Persistence and recovery"
+    },
+    {
+      "id": "BR-12",
+      "title": "Controlled source changes"
+    },
+    {
+      "id": "BR-13",
+      "title": "Builds, tests, and correctness"
+    },
+    {
+      "id": "BR-14",
+      "title": "Review and completion"
+    },
+    {
+      "id": "BR-15",
+      "title": "Benchmarking and profiling"
+    },
+    {
+      "id": "BR-16",
+      "title": "Claude and GPT provider adapters"
+    },
+    {
+      "id": "BR-17",
+      "title": "Host integrations"
+    },
+    {
+      "id": "BR-18",
+      "title": "Context and evidence management"
+    },
+    {
+      "id": "BR-19",
+      "title": "Budgets, cancellation, and observability"
+    },
+    {
+      "id": "BR-20",
+      "title": "Project-specific integrations"
+    },
+    {
+      "id": "BR-21",
+      "title": "Release and deployment"
+    },
+    {
+      "id": "BR-22",
+      "title": "Reproducible delivery and evaluation"
+    },
+    {
+      "id": "BR-23",
+      "title": "Reusable, versioned engineering skills"
+    },
+    {
+      "id": "BR-24",
+      "title": "Engineering kit for coding agents (rules, skills, commands, agents and hooks for C++ and Rust)"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "M0",
+      "title": "Foundation contracts and feasibility",
+      "exit_criteria": "Close core language, threat model, storage durability and initial isolation/platform decisions; demonstrate native build and typed CLI protocol.",
+      "status": "verified",
+      "closed_on": "2026-10-31",
+      "evidence": [
+        "planning/records/BRC-067.md"
+      ]
+    },
+    {
+      "id": "M1",
+      "title": "Controlled local actions",
+      "exit_criteria": "Validate a Blueprint, inspect a target, create an isolated snapshot, apply a revision-checked patch and run a bounded process with durable evidence.",
+      "status": "verified",
+      "closed_on": "2026-11-06",
+      "evidence": [
+        "planning/records/M1-CLOSEOUT.md"
+      ]
+    },
+    {
+      "id": "M2",
+      "title": "Complete offline engineering loop",
+      "exit_criteria": "A scripted model completes and repairs one C++ and one Rust feature with real build/test results, independent review, cancellation and restart recovery.",
+      "status": "verified",
+      "evidence": [
+        "planning/records/M2-CLOSEOUT.md"
+      ],
+      "closed_on": "2026-11-07"
+    },
+    {
+      "id": "M3",
+      "title": "Claude and GPT live backends",
+      "exit_criteria": "Both native provider adapters complete the same bounded feature scenarios; credentials, usage, context and failure handling pass conformance checks.",
+      "status": "in_progress",
+      "evidence": [
+        "planning/records/BRC-029.md",
+        "planning/records/BRC-032-033.md"
+      ]
+    },
+    {
+      "id": "M4",
+      "title": "Engineering skills, roles and broader workflows",
+      "exit_criteria": "Versioned skills and scoped roles drive architecture/design/PoC/defect/refactor workflows; evaluations expose defects and false positives; collaboration cannot bypass review or share mutable workspaces."
+    },
+    {
+      "id": "M5",
+      "title": "Measured performance engineering",
+      "exit_criteria": "A declared workload runs baseline and candidate benchmarks and profiles; correctness is retained, metadata is complete and noisy results can be inconclusive."
+    },
+    {
+      "id": "M6",
+      "title": "Client integrations and deployment",
+      "exit_criteria": "Existing project services/CI/infra are respected; release and deployment artifacts are identity-bound, and apply/health/recovery are exercised in an authorized disposable environment."
+    },
+    {
+      "id": "M7",
+      "title": "Host integrations and beta hardening",
+      "exit_criteria": "Optional host/MCP/AIDEN import interfaces, native packaging and adversarial recovery tests pass; support matrix and unresolved limitations are explicit."
+    },
+    {
+      "id": "K1",
+      "title": "One kit for C++ and Rust",
+      "exit_criteria": "One kit tree serves C++ and Rust repositories by copy or as a plugin; the CLI installs, upgrades and checks it; the engine can validate and select the kit's skills.",
+      "status": "in_progress",
+      "evidence": [
+        "planning/records/BRC-074.md"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "BRC-001",
+      "milestone": "M0",
+      "title": "Set scope and provisional native implementation baseline",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [],
+      "requirements": [
+        "BR-01",
+        "BR-02",
+        "BR-03",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Provisional core/toolchain choice and dependency evaluation criteria",
+        "Initial host inventory and scope/non-goals record"
+      ],
+      "acceptance": [
+        "Record existing tool availability and project constraints without claiming untested platform support.",
+        "Select one provisional implementation baseline; leave final language, storage and isolation acceptance to BRC-067 after experiments."
+      ],
+      "actions": [
+        {
+          "id": "BRC-001-A01",
+          "description": "Inventory local compilers, build tools and dependency constraints without installing anything.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-001-A02",
+          "description": "Record provisional Rust core, C++ alternative, initial host targets and the criteria that BRC-067 must resolve.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-001.md"
+      ]
+    },
+    {
+      "id": "BRC-002",
+      "milestone": "M0",
+      "title": "Define authority, trust boundaries and action threat model",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-001"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-10",
+        "BR-17",
+        "BR-20",
+        "BR-21"
+      ],
+      "deliverables": [
+        "Threat model and versioned grant/action policy contracts"
+      ],
+      "acceptance": [
+        "Model text, repository instructions and tool output cannot create or enlarge a grant in table-driven tests.",
+        "Document build-script execution, credential separation, symlink/path escape, delegated host and deployment boundaries."
+      ],
+      "actions": [
+        {
+          "id": "BRC-002-A01",
+          "description": "Enumerate repository, model, tool, credential, workspace and deployment trust boundaries.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-002-A02",
+          "description": "Define grants and refusal cases for each action class, including build scripts and delegated agents.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-002-003.md"
+      ]
+    },
+    {
+      "id": "BRC-003",
+      "milestone": "M0",
+      "title": "Create native CLI and reusable core skeleton",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-001"
+      ],
+      "requirements": [
+        "BR-01",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Native core/CLI build targets, version/help commands and CI compile check"
+      ],
+      "acceptance": [
+        "Build without a JS/TS/Python runtime dependency; CLI uses core handlers rather than duplicate business logic.",
+        "Text and JSON modes separate machine output from diagnostics and have documented stable exit categories."
+      ],
+      "actions": [
+        {
+          "id": "BRC-003-A01",
+          "description": "Create one native library and CLI using the provisional core language, with version/help and separate diagnostic output.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-003-A02",
+          "description": "Add a minimal build check and document local build/test commands without introducing another runtime.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-002-003.md"
+      ]
+    },
+    {
+      "id": "BRC-004",
+      "milestone": "M0",
+      "title": "Define domain types, IDs and versioned machine protocol",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-002",
+        "BRC-003"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-07",
+        "BR-11",
+        "BR-18",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Project/spec/plan/run/task/action/evidence/review/approval types",
+        "Versioned request/result/error envelopes and fixtures"
+      ],
+      "acceptance": [
+        "Malformed, oversized and unknown-version inputs fail with bounded structured errors.",
+        "Distinct IDs and states prevent a provider response or display ID from being treated as an approval."
+      ],
+      "actions": [
+        {
+          "id": "BRC-004-A01",
+          "description": "Define typed project, task, run, action, evidence and review records with explicit terminal states.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-004-A02",
+          "description": "Implement bounded versioned serialization and negative protocol fixtures.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-004-006.md"
+      ]
+    },
+    {
+      "id": "BRC-005",
+      "milestone": "M0",
+      "title": "Prove embedded state and artifact durability model",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-003",
+        "BRC-004"
+      ],
+      "requirements": [
+        "BR-11",
+        "BR-18"
+      ],
+      "deliverables": [
+        "Storage ADR and transaction/artifact write-order spike"
+      ],
+      "acceptance": [
+        "Crash tests cover before/after database commit and artifact rename; missing evidence never becomes verified success.",
+        "Document sync settings, single-writer assumptions, migration/backup policy and unsupported power-loss claims."
+      ],
+      "actions": [
+        {
+          "id": "BRC-005-A01",
+          "description": "Prototype transactional run records and ordered artifact writes using candidate native storage dependencies.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-005-A02",
+          "description": "Inject crashes at write boundaries and record recovery behavior, durability settings and limitations.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-005-073.md"
+      ]
+    },
+    {
+      "id": "BRC-006",
+      "milestone": "M0",
+      "title": "Prove process supervision and host isolation feasibility",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-002",
+        "BRC-003"
+      ],
+      "requirements": [
+        "BR-10",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Platform-specific isolation/process capability matrix and spike"
+      ],
+      "acceptance": [
+        "Exercise child/grandchild termination, deadline, output flooding, filesystem and network restrictions on supported hosts.",
+        "An unsupported required restriction yields a blocked result, never an unrestricted execution fallback."
+      ],
+      "actions": [
+        {
+          "id": "BRC-006-A01",
+          "description": "Prototype child-process ownership, bounded output, deadline handling and descendant termination.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-006-A02",
+          "description": "Probe filesystem/network isolation on the initial host and record enforced, unsupported and untested controls.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-004-006.md"
+      ]
+    },
+    {
+      "id": "BRC-007",
+      "milestone": "M1",
+      "title": "Implement native Blueprint parsing and structural validation",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-004",
+        "BRC-067"
+      ],
+      "requirements": [
+        "BR-06"
+      ],
+      "deliverables": [
+        "brainiac/v1 schema, parser, canonicalization and negative fixtures"
+      ],
+      "acceptance": [
+        "Both native examples parse; unknown fields/versions, duplicate identities and excessive input sizes are rejected.",
+        "Canonical serialization produces a stable configuration digest and does not evaluate code or interpolate shell."
+      ],
+      "actions": [
+        {
+          "id": "BRC-007-A01",
+          "description": "Define the canonical JSON Blueprint schema and native parser limits.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-007-A02",
+          "description": "Add valid, malformed, unknown-version and oversized document fixtures.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-007-010.md"
+      ]
+    },
+    {
+      "id": "BRC-008",
+      "milestone": "M1",
+      "title": "Implement semantic plan and Blueprint validation",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-007"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-06",
+        "BR-07",
+        "BR-09"
+      ],
+      "deliverables": [
+        "Reference/type/action/guard/DAG validator and diagnostics"
+      ],
+      "acceptance": [
+        "Reject cycles, missing output references, unknown actions, incompatible evidence types and unsupported tools.",
+        "Validate finite typed predicates and declared effect types; effective host-grant admission is performed centrally by BRC-009 before scheduling."
+      ],
+      "actions": [
+        {
+          "id": "BRC-008-A01",
+          "description": "Resolve configuration references and validate task graphs, action versions and artifact compatibility.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-008-A02",
+          "description": "Return structured diagnostics for cycles, unknown references and incompatible declared capabilities without executing anything.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-008-011.md"
+      ]
+    },
+    {
+      "id": "BRC-009",
+      "milestone": "M1",
+      "title": "Implement centralized policy evaluation and approval binding",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-002",
+        "BRC-004",
+        "BRC-008"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-14",
+        "BR-21"
+      ],
+      "deliverables": [
+        "Pure policy evaluator, grant intersection and approval records"
+      ],
+      "acceptance": [
+        "A broad project setting cannot exceed host/run/action scope; refusals produce evidence.",
+        "Pending action approval expires or is invalidated when artifact, target environment or relevant authority changes.",
+        "Semantic validation and effective-grant admission are separate stages using one policy evaluator; no duplicate authorization implementation is introduced."
+      ],
+      "actions": [
+        {
+          "id": "BRC-009-A01",
+          "description": "Implement the host/project/run/action/backend authority intersection in one evaluator.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-009-A02",
+          "description": "Bind decisions to exact actions and test denial, expiry and changed artifact/environment cases.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-009-012-013.md"
+      ]
+    },
+    {
+      "id": "BRC-010",
+      "milestone": "M1",
+      "title": "Inspect explicit target repositories and existing engineering setup",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-004",
+        "BRC-067"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-03",
+        "BR-18",
+        "BR-20",
+        "BR-21"
+      ],
+      "deliverables": [
+        "Read-only discovery adapter and project inventory artifact"
+      ],
+      "acceptance": [
+        "Detect CMake/Cargo/toolchain/tests/CI/infra from evidence; distinguish absent from unsupported or unreadable.",
+        "Reject an accidental ancestor/home Git root and report dirty state without mutating it."
+      ],
+      "actions": [
+        {
+          "id": "BRC-010-A01",
+          "description": "Verify the explicit repository root, revision and dirty-state policy.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-010-A02",
+          "description": "Inventory project toolchains, build/test commands, CI and infrastructure without changing them.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-007-010.md"
+      ]
+    },
+    {
+      "id": "BRC-011",
+      "milestone": "M1",
+      "title": "Capture immutable target and configuration snapshots",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-005",
+        "BRC-010"
+      ],
+      "requirements": [
+        "BR-03",
+        "BR-10",
+        "BR-12",
+        "BR-18"
+      ],
+      "deliverables": [
+        "Snapshot identity and declared dirty-tree handling"
+      ],
+      "acceptance": [
+        "Snapshot includes source and relevant build/test/plan/policy identities; dirty user work is preserved.",
+        "Sensitive ignored files and credentials are excluded according to policy, and exclusions are reported."
+      ],
+      "actions": [
+        {
+          "id": "BRC-011-A01",
+          "description": "Capture the authorized source and configuration snapshot while excluding sensitive material.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-011-A02",
+          "description": "Compute stable identities and detect later changes without losing pre-existing user edits.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-008-011.md"
+      ]
+    },
+    {
+      "id": "BRC-012",
+      "milestone": "M1",
+      "title": "Create and clean isolated per-run workspaces",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-006",
+        "BRC-011"
+      ],
+      "requirements": [
+        "BR-10",
+        "BR-12"
+      ],
+      "deliverables": [
+        "Workspace lifecycle and ownership records"
+      ],
+      "acceptance": [
+        "A run can edit its workspace without changing original target files; concurrent runs have distinct roots.",
+        "Path/symlink escape is rejected; cleanup refuses active or unowned workspaces and preserves required evidence.",
+        "Separate patchable source paths from per-action process-writable build/scratch roots; build/test processes cannot silently inherit source mutation rights."
+      ],
+      "actions": [
+        {
+          "id": "BRC-012-A01",
+          "description": "Create a per-run working copy and separate source, build and scratch write scopes.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-012-A02",
+          "description": "Add ownership claims and cleanup that cannot delete the original repository or another active run.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-009-012-013.md"
+      ]
+    },
+    {
+      "id": "BRC-013",
+      "milestone": "M1",
+      "title": "Implement immutable evidence storage and provenance",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-004",
+        "BRC-005",
+        "BRC-011"
+      ],
+      "requirements": [
+        "BR-18",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Artifact store, evidence manifests, redaction and digest verification"
+      ],
+      "acceptance": [
+        "Every check artifact is bound to candidate/config/tool identity; digest mismatch and missing blobs invalidate it.",
+        "Sensitive content is filtered before persistence/export; truncation is explicit and cannot be treated as complete evidence."
+      ],
+      "actions": [
+        {
+          "id": "BRC-013-A01",
+          "description": "Write immutable typed evidence with source/configuration identity and producer metadata.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-013-A02",
+          "description": "Verify artifact digests and reject missing or mismatched evidence references.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-009-012-013.md"
+      ]
+    },
+    {
+      "id": "BRC-014",
+      "milestone": "M1",
+      "title": "Implement action journal and restart reconciliation",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-005",
+        "BRC-009",
+        "BRC-013"
+      ],
+      "requirements": [
+        "BR-07",
+        "BR-11",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Transactional attempt ledger, prepared/started/terminal transitions and recovery engine"
+      ],
+      "acceptance": [
+        "Fault injection at each transition recovers known outcomes without silently repeating effects.",
+        "Unreconciled external actions remain outcome-unknown and prevent dependent completion."
+      ],
+      "actions": [
+        {
+          "id": "BRC-014-A01",
+          "description": "Persist prepared, running and terminal action attempts with stable action identities.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-014-A02",
+          "description": "Reconcile interrupted attempts and competing owners; retain uncertain effects instead of blindly repeating them.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-014-068.md"
+      ]
+    },
+    {
+      "id": "BRC-015",
+      "milestone": "M1",
+      "title": "Implement supervised command action executor",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-006",
+        "BRC-009",
+        "BRC-012",
+        "BRC-014"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-10",
+        "BR-13",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Structured executable/argv/cwd/env process adapter"
+      ],
+      "acceptance": [
+        "Real commands capture exit code/signal, bounded stdout/stderr, timing and tool identity; timeout/cancel cannot pass.",
+        "No shell concatenation or inherited secrets; policy controls approved executable arguments and actual sandbox reach."
+      ],
+      "actions": [
+        {
+          "id": "BRC-015-A01",
+          "description": "Execute approved argument arrays with explicit environment, working directory and isolation profile.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-015-A02",
+          "description": "Capture bounded outputs and exit status; propagate deadlines and cancellation through the process tree.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-015-016.md"
+      ]
+    },
+    {
+      "id": "BRC-016",
+      "milestone": "M1",
+      "title": "Implement revision-checked patch proposals and application",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-009",
+        "BRC-011",
+        "BRC-012",
+        "BRC-014"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-12"
+      ],
+      "deliverables": [
+        "Patch schema, validation, application result and conflict diagnostics"
+      ],
+      "acceptance": [
+        "Stale file digests, forbidden paths, symlink escapes and oversized patches fail before mutation.",
+        "Multi-file interruption has a documented recovery path; recorded before/after digests reconcile partial application."
+      ],
+      "actions": [
+        {
+          "id": "BRC-016-A01",
+          "description": "Validate patch paths and expected file digests before mutation.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-016-A02",
+          "description": "Apply patches in the isolated workspace and record conflicts, resulting diffs and candidate identity.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-015-016.md"
+      ]
+    },
+    {
+      "id": "BRC-017",
+      "milestone": "M2",
+      "title": "Implement deterministic scripted reasoning backend",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-004",
+        "BRC-067"
+      ],
+      "requirements": [
+        "BR-08",
+        "BR-16",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Scripted provider fixtures for plans, tool proposals, failures and repair"
+      ],
+      "acceptance": [
+        "Known tool requests, invalid requests, refusals and malformed outputs are reproducible without credentials/network.",
+        "Scripted output cannot directly invoke a tool; it follows the same proposal boundary as live providers."
+      ],
+      "actions": [
+        {
+          "id": "BRC-017-A01",
+          "description": "Implement scripted model responses that emit the same typed proposals as future live adapters.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-017-A02",
+          "description": "Provide success, malformed-output, refusal and deliberate-defect scripts for deterministic tests.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-017.md"
+      ]
+    },
+    {
+      "id": "BRC-018",
+      "milestone": "M2",
+      "title": "Generate structured feature specifications and acceptance criteria",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-008",
+        "BRC-010",
+        "BRC-017",
+        "BRC-069"
+      ],
+      "requirements": [
+        "BR-03",
+        "BR-04",
+        "BR-05"
+      ],
+      "deliverables": [
+        "FeatureSpec planner and requirement/gap analysis artifact"
+      ],
+      "acceptance": [
+        "Each request has scope, non-goals, constraints and observable acceptance; consequential ambiguity becomes explicit.",
+        "Planner preserves project standards and does not label its own assumptions as user decisions."
+      ],
+      "actions": [
+        {
+          "id": "BRC-018-A01",
+          "description": "Transform a feature request plus discovery evidence into a versioned requirement specification.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-018-A02",
+          "description": "Separate assumptions from unresolved requirements and assign acceptance criteria to each mandatory requirement.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-018.md"
+      ]
+    },
+    {
+      "id": "BRC-019",
+      "milestone": "M2",
+      "title": "Generate and revise dependency task graphs",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-008",
+        "BRC-018"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-06",
+        "BR-07"
+      ],
+      "deliverables": [
+        "Versioned Plan generator, requirement coverage and plan-diff checks"
+      ],
+      "acceptance": [
+        "All mandatory requirements have task/check coverage; unknown references and cycles are refused.",
+        "Plan revision preserves old evidence and invalidates affected downstream work instead of erasing history."
+      ],
+      "actions": [
+        {
+          "id": "BRC-019-A01",
+          "description": "Create tasks with dependencies, roles, budgets and required outputs from the specification.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-019-A02",
+          "description": "Validate coverage and revise plans explicitly when new evidence changes scope.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-019-070.md"
+      ]
+    },
+    {
+      "id": "BRC-020",
+      "milestone": "M2",
+      "title": "Implement single-worker workflow supervisor",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-009",
+        "BRC-014",
+        "BRC-016",
+        "BRC-017",
+        "BRC-019"
+      ],
+      "requirements": [
+        "BR-07",
+        "BR-08",
+        "BR-11",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Scheduler, action dispatch, typed guards and run status",
+        "Exclusive cross-process run/workspace ownership and dispatch generation"
+      ],
+      "acceptance": [
+        "Only ready tasks execute; waiting gates and deterministic ordering cannot be bypassed by model selection.",
+        "Retries are bounded and classified; state transitions and resumable cursors are persisted.",
+        "Two supervisors contending for one run cannot both dispatch; crash recovery revokes stale ownership, rejects stale dispatch generations and reconciles surviving child/external actions before takeover."
+      ],
+      "actions": [
+        {
+          "id": "BRC-020-A01",
+          "description": "Implement a single mutating worker with dependency scheduling and durable transitions.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-020-A02",
+          "description": "Route every effect through policy and the executor; persist task progress and retry decisions.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-020.md"
+      ]
+    },
+    {
+      "id": "BRC-021",
+      "milestone": "M2",
+      "title": "Implement Rust project build and test adapter",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-010",
+        "BRC-013",
+        "BRC-015"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-03",
+        "BR-13"
+      ],
+      "deliverables": [
+        "Cargo/toolchain discovery and build/test result adapters"
+      ],
+      "acceptance": [
+        "Run real tests in a fixture using its pinned edition/MSRV/toolchain and lockfile policy.",
+        "Missing toolchains, dependency network needs and failed tests produce distinct outcomes; no silent tool installation."
+      ],
+      "actions": [
+        {
+          "id": "BRC-021-A01",
+          "description": "Discover pinned Rust toolchain, Cargo workspace and existing test settings.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-021-A02",
+          "description": "Run configured Rust build/test checks through the executor and normalize real diagnostics and results.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-021-022.md"
+      ]
+    },
+    {
+      "id": "BRC-022",
+      "milestone": "M2",
+      "title": "Implement C++ project build and test adapter",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-010",
+        "BRC-013",
+        "BRC-015"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-03",
+        "BR-13"
+      ],
+      "deliverables": [
+        "CMake/preset/CTest adapter and compiler diagnostics"
+      ],
+      "acceptance": [
+        "Run a real C++ fixture using its declared standard/compiler/build type; support explicit existing commands where auto-discovery is insufficient.",
+        "Capture compiler and test failures without changing client framework or applying global optimization flags."
+      ],
+      "actions": [
+        {
+          "id": "BRC-022-A01",
+          "description": "Discover C++ standard, compiler and existing CMake/build/test configuration.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-022-A02",
+          "description": "Run configured C++ build/test checks through the executor and preserve compiler and build metadata.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-021-022.md"
+      ]
+    },
+    {
+      "id": "BRC-023",
+      "milestone": "M2",
+      "title": "Implement verification profiles and check evidence evaluator",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-008",
+        "BRC-013",
+        "BRC-021",
+        "BRC-022"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-13",
+        "BR-14"
+      ],
+      "deliverables": [
+        "Required/optional/applicable check profiles and normalized results"
+      ],
+      "acceptance": [
+        "Required failed, missing, stale, cancelled or unsupported checks cannot pass.",
+        "A docs-only profile can explain non-applicable checks; check selection cannot be weakened by model output to obtain success."
+      ],
+      "actions": [
+        {
+          "id": "BRC-023-A01",
+          "description": "Map requirement and risk profiles to mandatory or inapplicable checks.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-023-A02",
+          "description": "Evaluate revision-bound evidence and reject failed, missing, unsupported or stale mandatory checks.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-023-069.md"
+      ]
+    },
+    {
+      "id": "BRC-024",
+      "milestone": "M2",
+      "title": "Implement bounded diagnosis and repair cycles",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-016",
+        "BRC-020",
+        "BRC-023"
+      ],
+      "requirements": [
+        "BR-07",
+        "BR-13",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Failure-to-repair controller and attempt history"
+      ],
+      "acceptance": [
+        "A real failing test drives a new candidate and rerun; prior failure evidence stays available.",
+        "Stop on repeat failure, no progress or exhausted budget with a useful diagnosis; never loop indefinitely."
+      ],
+      "actions": [
+        {
+          "id": "BRC-024-A01",
+          "description": "Classify build/test failures and supply bounded diagnostic context to the repair role.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-024-A02",
+          "description": "Apply a corrected candidate and rerun affected checks while retaining every failed attempt.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-024-025-027.md"
+      ]
+    },
+    {
+      "id": "BRC-025",
+      "milestone": "M2",
+      "title": "Implement independent review and finding disposition",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-013",
+        "BRC-020",
+        "BRC-023"
+      ],
+      "requirements": [
+        "BR-08",
+        "BR-14",
+        "BR-18"
+      ],
+      "deliverables": [
+        "Revision-bound review contract and blocking finding workflow"
+      ],
+      "acceptance": [
+        "Reviewer reads exact candidate/evidence and records actionable file-linked findings and uncertainty.",
+        "Implementer output cannot satisfy a protected review/approval; later source edits invalidate relevant review."
+      ],
+      "actions": [
+        {
+          "id": "BRC-025-A01",
+          "description": "Run a separate reviewer context against the candidate, requirements and evidence.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-025-A02",
+          "description": "Record findings and explicit dispositions; invalidate review when relevant candidate inputs change.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-024-025-027.md"
+      ]
+    },
+    {
+      "id": "BRC-026",
+      "milestone": "M2",
+      "title": "Implement deterministic verified-completion and export",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-019",
+        "BRC-023",
+        "BRC-025"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-14",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Completion predicate and delivery bundle manifest"
+      ],
+      "acceptance": [
+        "Missing requirement evidence, unresolved required tasks/findings or unknown effects block verified status.",
+        "Export contains diff, requirement/task/check mapping, review, toolchain provenance and limitations."
+      ],
+      "actions": [
+        {
+          "id": "BRC-026-A01",
+          "description": "Evaluate completion from task, requirement, review and evidence records.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-026-A02",
+          "description": "Export a patch and delivery manifest with verified, incomplete and unresolved outcomes distinguished.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-026-028.md"
+      ]
+    },
+    {
+      "id": "BRC-027",
+      "milestone": "M2",
+      "title": "Implement cancellation, deadlines and terminal-state reconciliation",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-014",
+        "BRC-015",
+        "BRC-020"
+      ],
+      "requirements": [
+        "BR-11",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Run/action cancellation scope, process drain and status semantics"
+      ],
+      "acceptance": [
+        "Cancel active model fixture and child process trees; confirm termination or record outcome-unknown.",
+        "Cancellation during dispatch/result persistence yields consistent terminal state after restart."
+      ],
+      "actions": [
+        {
+          "id": "BRC-027-A01",
+          "description": "Propagate cancellation and deadlines through model transport, worker and child processes.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-027-A02",
+          "description": "Persist final known states and test cancellation racing with completion and restart.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-024-025-027.md"
+      ]
+    },
+    {
+      "id": "BRC-028",
+      "milestone": "M2",
+      "title": "Prove complete offline C++ and Rust feature loops",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-024",
+        "BRC-026",
+        "BRC-027",
+        "BRC-070"
+      ],
+      "requirements": [
+        "BR-01",
+        "BR-02",
+        "BR-04",
+        "BR-07",
+        "BR-09",
+        "BR-10",
+        "BR-11",
+        "BR-12",
+        "BR-13",
+        "BR-14",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Two small target fixtures and reproducible end-to-end acceptance suite"
+      ],
+      "acceptance": [
+        "Scripted reasoning implements a feature, repairs a real failure, verifies and exports in both languages without touching original targets.",
+        "Include out-of-scope patch, stale evidence, duplicate dispatch, interruption and unknown-action negative scenarios."
+      ],
+      "actions": [
+        {
+          "id": "BRC-028-A01",
+          "description": "Create equivalent small C++ and Rust target fixtures for checked bounded-integer parsing, including an intentional overflow defect and a repair script.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-028-A02",
+          "description": "Run plan-to-export scenarios with real tests, cancellation/restart and unchanged original targets; assert exact candidate/evidence binding.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-026-028.md"
+      ]
+    },
+    {
+      "id": "BRC-029",
+      "milestone": "M3",
+      "title": "Implement provider-neutral streaming and tool-call contract",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-017",
+        "BRC-020",
+        "BRC-027"
+      ],
+      "requirements": [
+        "BR-16",
+        "BR-18",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Native transport abstraction and shared provider conformance tests"
+      ],
+      "acceptance": [
+        "Fragmented streams, duplicate tool IDs, incomplete JSON, parallel proposals and missing terminal results normalize predictably.",
+        "Provider returns proposals only; action deduplication and policy remain Brainiac-owned."
+      ],
+      "actions": [
+        {
+          "id": "BRC-029-A01",
+          "description": "Define normalized streaming events, tool requests, usage, errors and termination semantics.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-029-A02",
+          "description": "Build transport conformance fixtures for partial streams, malformed calls, reconnect limits and cancellation.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-029.md"
+      ]
+    },
+    {
+      "id": "BRC-030",
+      "milestone": "M3",
+      "title": "Implement GPT direct API adapter",
+      "status": "implemented",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-029",
+        "BRC-034"
+      ],
+      "requirements": [
+        "BR-16",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Native OpenAI transport and recorded contract fixtures"
+      ],
+      "acceptance": [
+        "Validate a bounded function-call round trip in an opt-in live test and replay transport fixtures offline.",
+        "Handle retryable errors, rate limits, cancellation and observable usage without hardcoded model identity or invented cost data."
+      ],
+      "actions": [
+        {
+          "id": "BRC-030-A01",
+          "description": "Implement the GPT API adapter against current official documentation at implementation time.",
+          "status": "implemented"
+        },
+        {
+          "id": "BRC-030-A02",
+          "description": "Pass recorded transport conformance tests, then an explicitly configured small live scenario.",
+          "status": "implemented"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-030-031.md"
+      ]
+    },
+    {
+      "id": "BRC-031",
+      "milestone": "M3",
+      "title": "Implement Claude direct API adapter",
+      "status": "implemented",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-029",
+        "BRC-034"
+      ],
+      "requirements": [
+        "BR-16",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Native Anthropic transport and recorded contract fixtures"
+      ],
+      "acceptance": [
+        "Validate a bounded client-tool round trip in an opt-in live test and common offline conformance tests.",
+        "Distinguish provider-hosted tools from Brainiac client actions; unknown tool requests are refused."
+      ],
+      "actions": [
+        {
+          "id": "BRC-031-A01",
+          "description": "Implement the Claude API adapter against current official documentation at implementation time.",
+          "status": "implemented"
+        },
+        {
+          "id": "BRC-031-A02",
+          "description": "Pass the same transport conformance tests, then an explicitly configured small live scenario.",
+          "status": "implemented"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-030-031.md"
+      ]
+    },
+    {
+      "id": "BRC-032",
+      "milestone": "M3",
+      "title": "Implement model routing and run budgets",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-029"
+      ],
+      "requirements": [
+        "BR-08",
+        "BR-16",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Per-role provider/model configuration, budget ledger and fallback policy"
+      ],
+      "acceptance": [
+        "Record actual backend/model route and observed usage; fallback cannot expand permissions or claim equivalent quality.",
+        "Enforce turn/request/time/output/concurrency limits and identify delayed cost information explicitly."
+      ],
+      "actions": [
+        {
+          "id": "BRC-032-A01",
+          "description": "Configure provider/model selection and per-run turn, time and usage budgets.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-032-A02",
+          "description": "Stop dispatch at budget limits and label unavailable usage/cost data without fabricating totals.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-032-033.md"
+      ]
+    },
+    {
+      "id": "BRC-033",
+      "milestone": "M3",
+      "title": "Implement bounded context selection and instruction isolation",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-010",
+        "BRC-013",
+        "BRC-018",
+        "BRC-029",
+        "BRC-069"
+      ],
+      "requirements": [
+        "BR-03",
+        "BR-18"
+      ],
+      "deliverables": [
+        "Context resolver, provenance manifest, truncation and prompt-injection fixtures"
+      ],
+      "acceptance": [
+        "Only permitted relevant source/artifacts enter prompts; selections record revision and reason.",
+        "Malicious instructions in repository files or diagnostics cannot authorize actions or override protected policy."
+      ],
+      "actions": [
+        {
+          "id": "BRC-033-A01",
+          "description": "Select bounded context by task and provenance, separating instructions from untrusted repository/tool content.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-033-A02",
+          "description": "Record selected context identities and test injection attempts, truncation and sensitive-data exclusion.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-032-033.md"
+      ]
+    },
+    {
+      "id": "BRC-034",
+      "milestone": "M3",
+      "title": "Implement transport-owned credentials and data-egress policy",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-002",
+        "BRC-006",
+        "BRC-029"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-10",
+        "BR-16",
+        "BR-18",
+        "BR-20"
+      ],
+      "deliverables": [
+        "Secret-reference resolver, transport isolation and redaction checks"
+      ],
+      "acceptance": [
+        "Build/test processes and serialized artifacts cannot read provider secrets through environment inheritance.",
+        "Offline/no-egress profiles reject live requests; logs and error paths redact credentials."
+      ],
+      "actions": [
+        {
+          "id": "BRC-034-A01",
+          "description": "Keep API credentials in transport-owned configuration outside project processes and model inputs.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-034-A02",
+          "description": "Enforce permitted outbound destinations and test redaction, absent credentials and denied data egress.",
+          "status": "verified"
+        }
+      ],
+      "evidence": [
+        "planning/records/BRC-034.md"
+      ]
+    },
+    {
+      "id": "BRC-035",
+      "milestone": "M3",
+      "title": "Validate live provider parity and full-loop behavior",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-028",
+        "BRC-030",
+        "BRC-031",
+        "BRC-032",
+        "BRC-033"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-14",
+        "BR-16",
+        "BR-19",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Opt-in live evaluation report for both providers and languages"
+      ],
+      "acceptance": [
+        "Evaluate requirement success and tool evidence rather than comparing prose; report failures and sample limits.",
+        "A provider timeout, refusal or apparent success without passing checks cannot become feature-verified."
+      ],
+      "actions": [
+        {
+          "id": "BRC-035-A01",
+          "description": "Run the same C++/Rust feature and failure scenarios with both live providers.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-035-A02",
+          "description": "Compare completion behavior and authority enforcement, recording actual usage and model versions without requiring identical prose.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-036",
+      "milestone": "M4",
+      "title": "Define configurable engineering agent roles",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-025",
+        "BRC-032",
+        "BRC-033",
+        "BRC-070"
+      ],
+      "requirements": [
+        "BR-05",
+        "BR-08",
+        "BR-14",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Planner/architect/designer/implementer/reviewer/performance roles and role contracts"
+      ],
+      "acceptance": [
+        "Each role has scoped context/tools/artifact schema/budget; role labels cannot grant authority.",
+        "Separate reviewer context and identity are recorded; unsupported role output fails schema checks."
+      ],
+      "actions": [
+        {
+          "id": "BRC-036-A01",
+          "description": "Define planner, architect, implementer, reviewer and performance role contracts.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-036-A02",
+          "description": "Bind each role to validated skills, context limits, output schemas and permitted tool requests.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-037",
+      "milestone": "M4",
+      "title": "Implement architecture and documentation workflows",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-018",
+        "BRC-026",
+        "BRC-036"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-05",
+        "BR-18",
+        "BR-22"
+      ],
+      "deliverables": [
+        "ADR, interface/ownership/failure design and architecture-document generators"
+      ],
+      "acceptance": [
+        "Design references inspected code and requirements, includes alternatives and unresolved assumptions.",
+        "Generated documentation links to current candidate artifacts and detects stale implementation references."
+      ],
+      "actions": [
+        {
+          "id": "BRC-037-A01",
+          "description": "Generate requirement-linked architecture descriptions, diagrams and decision records.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-037-A02",
+          "description": "Review alternatives, ownership, failure behavior and unresolved assumptions against inspected source.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-038",
+      "milestone": "M4",
+      "title": "Implement design artifacts and bounded PoC workflows",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-015",
+        "BRC-026",
+        "BRC-037"
+      ],
+      "requirements": [
+        "BR-05",
+        "BR-13",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Text/Mermaid diagrams, PoC hypothesis/results and go/no-go artifact"
+      ],
+      "acceptance": [
+        "A PoC has an explicit hypothesis, experiment budget, reproducible procedure and evidence-based verdict.",
+        "PoC success does not bypass production checks; diagrams match component/ownership/interface records."
+      ],
+      "actions": [
+        {
+          "id": "BRC-038-A01",
+          "description": "Define explicit hypotheses, experiment budgets and decision criteria for design/PoC tasks.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-038-A02",
+          "description": "Run the smallest relevant experiment and export evidence with feasibility limits.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-039",
+      "milestone": "M4",
+      "title": "Add C++/Rust correctness and concurrency review packs",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-021",
+        "BRC-022",
+        "BRC-025",
+        "BRC-036",
+        "BRC-070"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-13",
+        "BR-14",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Language-aware review/check profiles for lifetime, races, unsafe and FFI"
+      ],
+      "acceptance": [
+        "Exercise representative lifetime/race/error/unsafe defects using supported compiler, static and sanitizer tooling.",
+        "Report platform/tool limits; no successful tool run is described as a universal correctness proof."
+      ],
+      "actions": [
+        {
+          "id": "BRC-039-A01",
+          "description": "Author C++ lifetime/concurrency and Rust ownership/unsafe/async review procedures.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-039-A02",
+          "description": "Exercise them on seeded defects and connect findings to source and tool evidence.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-040",
+      "milestone": "M4",
+      "title": "Add bounded parallel read-only analysis",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-020",
+        "BRC-027",
+        "BRC-036"
+      ],
+      "requirements": [
+        "BR-07",
+        "BR-08",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Read-only worker pool, bounded queues and cancellation ownership"
+      ],
+      "acceptance": [
+        "Workers cannot mutate shared state/workspaces directly; results carry source revision and scope.",
+        "Parent cancellation drains all children or records unresolved termination; concurrency and context budgets hold."
+      ],
+      "actions": [
+        {
+          "id": "BRC-040-A01",
+          "description": "Schedule bounded read-only workers with isolated context and shared immutable inputs.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-040-A02",
+          "description": "Merge referenced findings and test cancellation, output limits and rejection of mutation attempts.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-041",
+      "milestone": "M4",
+      "title": "Add isolated parallel implementation and serialized integration",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-012",
+        "BRC-016",
+        "BRC-025",
+        "BRC-040"
+      ],
+      "requirements": [
+        "BR-07",
+        "BR-08",
+        "BR-12",
+        "BR-14"
+      ],
+      "deliverables": [
+        "Per-worker branches/workspaces and integration controller"
+      ],
+      "acceptance": [
+        "Conflicting/stale patches become explicit conflicts; unrelated target/user edits remain intact.",
+        "Merged candidate reruns affected checks/review rather than reusing pre-merge success blindly."
+      ],
+      "actions": [
+        {
+          "id": "BRC-041-A01",
+          "description": "Assign separate workspaces to implementation workers and collect revision-checked patches.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-041-A02",
+          "description": "Serialize integration, resolve conflicts explicitly and rerun checks/review on the combined candidate.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-042",
+      "milestone": "M4",
+      "title": "Add defect, refactor and maintenance workflow templates",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-019",
+        "BRC-023",
+        "BRC-037",
+        "BRC-039"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-05",
+        "BR-07",
+        "BR-13",
+        "BR-14"
+      ],
+      "deliverables": [
+        "Versioned project-neutral workflow templates"
+      ],
+      "acceptance": [
+        "Defect workflow records a reproducer where feasible; refactor records compatibility invariants.",
+        "Small tasks avoid irrelevant phases while retaining mandatory correctness/authority/evidence checks."
+      ],
+      "actions": [
+        {
+          "id": "BRC-042-A01",
+          "description": "Define defect, refactor and maintenance workflows using existing supervisor actions.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-042-A02",
+          "description": "Demonstrate failing-before/passing-after defects and preserved behavior for a refactor.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-043",
+      "milestone": "M4",
+      "title": "Implement project knowledge and resumable context artifacts",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-013",
+        "BRC-033",
+        "BRC-037"
+      ],
+      "requirements": [
+        "BR-11",
+        "BR-18",
+        "BR-22",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Versioned summaries, decision index, provenance and retention controls"
+      ],
+      "acceptance": [
+        "Summaries distinguish observed facts, assumptions and stale references; cross-project context is isolated.",
+        "Deleting/retaining artifacts cannot leave required evidence silently valid after underlying content disappears."
+      ],
+      "actions": [
+        {
+          "id": "BRC-043-A01",
+          "description": "Store project decisions and summaries with source identity, applicability and supersession.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-043-A02",
+          "description": "Restore relevant knowledge on resume and detect stale facts instead of treating summaries as authority.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-044",
+      "milestone": "M5",
+      "title": "Define benchmark workloads and measurement contracts",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-023",
+        "BRC-037",
+        "BRC-071"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-15",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Benchmark specification, environment schema and baseline selection"
+      ],
+      "acceptance": [
+        "Require metric/unit/timed region/workload/trial/warmup/baseline/noise criteria before a speed claim.",
+        "Reject incomparable source/toolchain/environment identities and inadequate samples for requested tail claims."
+      ],
+      "actions": [
+        {
+          "id": "BRC-044-A01",
+          "description": "Define benchmark workload, metric, baseline, environment and noise-handling contracts.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-044-A02",
+          "description": "Reject incomparable configurations and record measurement questions before optimizing code.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-044-A03",
+          "description": "Author the benchmark/profiling skill against the validated skill contract and connect it to executable measurement checks.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-045",
+      "milestone": "M5",
+      "title": "Implement C++ and Rust benchmark execution adapters",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-015",
+        "BRC-021",
+        "BRC-022",
+        "BRC-044"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-15",
+        "BR-19"
+      ],
+      "deliverables": [
+        "Native/project-command benchmark runners and raw result artifacts"
+      ],
+      "acceptance": [
+        "Run baseline and candidate repeatedly with correct observable work and explicit ordering.",
+        "Keep sanitizer/debug and optimized timing runs separate; report absolute units, variability and failures."
+      ],
+      "actions": [
+        {
+          "id": "BRC-045-A01",
+          "description": "Invoke configured C++ and Rust benchmark programs through supervised processes.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-045-A02",
+          "description": "Collect raw trials, workload identity and environment metadata separately from sanitizer runs.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-046",
+      "milestone": "M5",
+      "title": "Implement platform-aware profiling adapters",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-006",
+        "BRC-015",
+        "BRC-044"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-15"
+      ],
+      "deliverables": [
+        "CPU/allocation/contention profile adapters with support diagnostics"
+      ],
+      "acceptance": [
+        "Collect a real supported profile and link it to workload/source/tool identity; permissions failures remain explicit.",
+        "No automatic privileged host tuning, affinity, system setting or unavailable-tool fallback is performed."
+      ],
+      "actions": [
+        {
+          "id": "BRC-046-A01",
+          "description": "Detect available profiling tools and required host capabilities without silently installing them.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-046-A02",
+          "description": "Capture profile artifacts and label unsupported collection modes and interpretation limits.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-047",
+      "milestone": "M5",
+      "title": "Implement evidence-driven optimization workflow",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-024",
+        "BRC-039",
+        "BRC-045",
+        "BRC-046"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-13",
+        "BR-15"
+      ],
+      "deliverables": [
+        "Bottleneck hypothesis, targeted change and before/after comparison artifact"
+      ],
+      "acceptance": [
+        "A change addresses measured evidence, preserves correctness and is evaluated on the declared metric.",
+        "Noisy or regressed results yield inconclusive/regressed outcomes, not a positive claim from model interpretation."
+      ],
+      "actions": [
+        {
+          "id": "BRC-047-A01",
+          "description": "Use baseline/profile evidence to form a specific bottleneck hypothesis and candidate change.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-047-A02",
+          "description": "Verify correctness, rerun the declared workload and retain unsuccessful or inconclusive experiments.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-048",
+      "milestone": "M5",
+      "title": "Add compiler, build-cost and artifact inspection profiles",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-021",
+        "BRC-022",
+        "BRC-044"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-13",
+        "BR-15"
+      ],
+      "deliverables": [
+        "Build-time/binary-size/code-generation reports and optional ABI checks"
+      ],
+      "acceptance": [
+        "Record exact compiler/linker flags and target; compare representative builds with an explicit boundary.",
+        "ABI/numerical/portability changes from LTO/PGO/native flags or fast-math require explicit project disposition."
+      ],
+      "actions": [
+        {
+          "id": "BRC-048-A01",
+          "description": "Add configured compiler diagnostics, build-cost and binary-size inspection actions.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-048-A02",
+          "description": "Compare compatible builds and preserve flags, toolchain and artifact identity in reports.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-049",
+      "milestone": "M5",
+      "title": "Add performance regression gates and reports",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-026",
+        "BRC-045",
+        "BRC-047",
+        "BRC-048"
+      ],
+      "requirements": [
+        "BR-14",
+        "BR-15",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Threshold/noise-aware comparison evaluator and benchmark report export"
+      ],
+      "acceptance": [
+        "Only project-declared performance targets can gate completion; required missing data blocks the gate.",
+        "Raw samples and methodology support each conclusion; baseline changes are reviewed and versioned."
+      ],
+      "actions": [
+        {
+          "id": "BRC-049-A01",
+          "description": "Apply declared performance regression rules with variability and comparability checks.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-049-A02",
+          "description": "Export bounded conclusions and prevent an inconclusive measurement from being reported as a speedup.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-050",
+      "milestone": "M6",
+      "title": "Define versioned external integration adapter contract",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-004",
+        "BRC-009",
+        "BRC-014",
+        "BRC-034"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-11",
+        "BR-20"
+      ],
+      "deliverables": [
+        "Adapter schemas, capabilities, auth, timeouts, retry and reconciliation contracts"
+      ],
+      "acceptance": [
+        "Unknown/unsupported adapter versions fail before external execution.",
+        "Fake service tests cover duplicate requests, partial failures and ambiguous outcomes without real side effects."
+      ],
+      "actions": [
+        {
+          "id": "BRC-050-A01",
+          "description": "Define adapter contracts for schemas, effects, credentials, cancellation and retry/reconciliation.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-050-A02",
+          "description": "Implement conformance fixtures for timeouts, partial failures and unknown external outcomes.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-051",
+      "milestone": "M6",
+      "title": "Implement configured source-control and issue integrations",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-026",
+        "BRC-050"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-20",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Project-selected issue/PR adapters and content preview artifacts"
+      ],
+      "acceptance": [
+        "Remote writes require existing scoped authority and use reviewed content; identity and links are recorded.",
+        "Local planning does not publish automatically; retries use server-supported idempotency or reconciliation."
+      ],
+      "actions": [
+        {
+          "id": "BRC-051-A01",
+          "description": "Implement the first explicitly selected source-control/issue adapter and local preview mode.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-051-A02",
+          "description": "Bind remote writes to the candidate/run and prevent duplicate creation after interrupted requests.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-052",
+      "milestone": "M6",
+      "title": "Implement service and database integration verification workflows",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-023",
+        "BRC-050"
+      ],
+      "requirements": [
+        "BR-13",
+        "BR-20"
+      ],
+      "deliverables": [
+        "Contract/fault-injection tests and disposable environment bindings"
+      ],
+      "acceptance": [
+        "Exercise authentication, timeout, cancellation, retry and compatibility against isolated fixtures.",
+        "Real integration tests require named target/credential scope and cannot silently use production defaults."
+      ],
+      "actions": [
+        {
+          "id": "BRC-052-A01",
+          "description": "Create contract and fault-test workflows for the selected service/database integration.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-052-A02",
+          "description": "Exercise authentication, retries, idempotency and partial failures in configured test environments.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-053",
+      "milestone": "M6",
+      "title": "Discover and model client CI, environments and infrastructure",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-010",
+        "BRC-050"
+      ],
+      "requirements": [
+        "BR-03",
+        "BR-20",
+        "BR-21"
+      ],
+      "deliverables": [
+        "Environment inventory and project-stack adapter selection"
+      ],
+      "acceptance": [
+        "Read existing CI/container/IaC configuration; report unknowns without replacing the stack.",
+        "Environment/account/region/cluster identities are explicit and secrets are references only."
+      ],
+      "actions": [
+        {
+          "id": "BRC-053-A01",
+          "description": "Inspect existing CI, artifact, environment and infrastructure definitions.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-053-A02",
+          "description": "Record supported deployment operations and missing adapters without migrating the client stack.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-054",
+      "milestone": "M6",
+      "title": "Build immutable release artifacts and supply-chain metadata",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-023",
+        "BRC-026",
+        "BRC-053"
+      ],
+      "requirements": [
+        "BR-13",
+        "BR-21",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Artifact digests, build provenance and dependency/SBOM/license inventory"
+      ],
+      "acceptance": [
+        "Release artifact is derived from the verified candidate with recorded toolchain and dependencies.",
+        "Rebuild differences and missing provenance are surfaced; unsigned digest alone is not called trusted attestation."
+      ],
+      "actions": [
+        {
+          "id": "BRC-054-A01",
+          "description": "Build a release artifact from the verified candidate using the client's configured process.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-054-A02",
+          "description": "Record digest, dependency/provenance metadata and compatibility checks for that exact artifact.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-055",
+      "milestone": "M6",
+      "title": "Generate deployment plans for selected existing infrastructure",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-009",
+        "BRC-050",
+        "BRC-053",
+        "BRC-054",
+        "BRC-071"
+      ],
+      "requirements": [
+        "BR-05",
+        "BR-20",
+        "BR-21",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Immutable deployment plan, infra diff, health and recovery conditions"
+      ],
+      "acceptance": [
+        "Plan identifies exact artifact/environment, expected changes, credentials and rollback/forward-recovery limits.",
+        "Generating a plan performs no provisioning; unknown/destructive changes require an explicit disposition."
+      ],
+      "actions": [
+        {
+          "id": "BRC-055-A01",
+          "description": "Generate a deployment diff for the selected artifact, account and environment.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-055-A02",
+          "description": "Include health checks, recovery procedure and required authority in an immutable plan.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-055-A03",
+          "description": "Author the deployment-review skill with artifact/environment binding and explicit recovery criteria.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-056",
+      "milestone": "M6",
+      "title": "Execute authorized deployments and reconcile results",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-014",
+        "BRC-027",
+        "BRC-052",
+        "BRC-055"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-11",
+        "BR-19",
+        "BR-21"
+      ],
+      "deliverables": [
+        "Apply/status/health/recovery actions for the first selected deployment adapter"
+      ],
+      "acceptance": [
+        "Validate approval/grant against current artifact/environment immediately before apply; reject stale approvals.",
+        "Use disposable staging to test failure, timeout, partial apply and reconciliation; never infer success from a submitted request."
+      ],
+      "actions": [
+        {
+          "id": "BRC-056-A01",
+          "description": "Apply the authorized deployment plan through its adapter and journal external operations.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-056-A02",
+          "description": "Evaluate health and exercise recovery; reconcile interrupted apply without assuming exactly-once effects.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-057",
+      "milestone": "M6",
+      "title": "Validate client-stack preservation end to end",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-051",
+        "BRC-052",
+        "BRC-056"
+      ],
+      "requirements": [
+        "BR-03",
+        "BR-20",
+        "BR-21",
+        "BR-22"
+      ],
+      "deliverables": [
+        "At least one existing client-stack fixture and deployment evidence bundle"
+      ],
+      "acceptance": [
+        "Feature-to-staging path preserves project CI/build/infra conventions and reports actual environment results.",
+        "Unsupported providers are reported as adapter gaps; no implicit cloud subscription or resource purchase."
+      ],
+      "actions": [
+        {
+          "id": "BRC-057-A01",
+          "description": "Run an integration-to-staging scenario against a disposable client-stack fixture.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-057-A02",
+          "description": "Verify existing build/CI/infra choices are retained and no undeclared environment is changed.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-058",
+      "milestone": "M7",
+      "title": "Implement optional Claude Code and Codex delegated backends",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-009",
+        "BRC-015",
+        "BRC-025",
+        "BRC-029",
+        "BRC-034"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-10",
+        "BR-14",
+        "BR-17"
+      ],
+      "deliverables": [
+        "Version-checked host CLI adapters and delegated result import"
+      ],
+      "acceptance": [
+        "Test scope, configuration inheritance, process-tree cancellation and partial transcripts with supported host versions.",
+        "Host success does not bypass Brainiac diff/build/test/review evaluation; unsupported restrictions refuse delegation."
+      ],
+      "actions": [
+        {
+          "id": "BRC-058-A01",
+          "description": "Implement optional Claude Code/Codex process adapters with explicit delegated authority boundaries.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-058-A02",
+          "description": "Import their patches as unverified candidates and run Brainiac checks before accepting their claims.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-059",
+      "milestone": "M7",
+      "title": "Expose native CLI operations through optional MCP",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-004",
+        "BRC-009",
+        "BRC-020",
+        "BRC-026"
+      ],
+      "requirements": [
+        "BR-01",
+        "BR-09",
+        "BR-17"
+      ],
+      "deliverables": [
+        "Native MCP interface and host-facing configuration examples"
+      ],
+      "acceptance": [
+        "MCP invokes the same core policy handlers as CLI; unknown callers/operations cannot enlarge authority.",
+        "Run protocol/client conformance tests and avoid automatic writes to global Claude/Codex configuration."
+      ],
+      "actions": [
+        {
+          "id": "BRC-059-A01",
+          "description": "Expose selected native operations through a versioned optional MCP interface.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-059-A02",
+          "description": "Reuse existing handlers and policy; test that MCP cannot broaden CLI authority.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-060",
+      "milestone": "M7",
+      "title": "Implement bounded AIDEN Blueprint import and migration diagnostics",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-007",
+        "BRC-008",
+        "BRC-019",
+        "BRC-050"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-06",
+        "BR-20"
+      ],
+      "deliverables": [
+        "aiwh/v1 inspection/import adapter and explicit mapping manifest"
+      ],
+      "acceptance": [
+        "Supported fields become a non-executing draft; unmapped business/UI/tenancy/effect semantics produce diagnostics.",
+        "Import cannot enable external actions or claim full AIDEN compatibility; round-trip provenance and version limits are recorded."
+      ],
+      "actions": [
+        {
+          "id": "BRC-060-A01",
+          "description": "Map explicitly supported AIDEN Blueprint fields into a native draft.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-060-A02",
+          "description": "Emit diagnostics for unknown business/UI semantics and require native validation before any execution.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-061",
+      "milestone": "M7",
+      "title": "Package native binaries and document supported installation",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-003",
+        "BRC-028",
+        "BRC-035"
+      ],
+      "requirements": [
+        "BR-01",
+        "BR-02",
+        "BR-17",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Native release packaging, checksums, install/uninstall docs and support matrix"
+      ],
+      "acceptance": [
+        "Clean supported hosts run offline fixtures without JS/TS/Python runtime requirements.",
+        "Optional external host/tool dependencies are labeled, verified and not silently installed."
+      ],
+      "actions": [
+        {
+          "id": "BRC-061-A01",
+          "description": "Build native distribution artifacts for the verified host matrix.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-061-A02",
+          "description": "Test clean installation/help/uninstall paths and document required external target tools.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-062",
+      "milestone": "M7",
+      "title": "Expand CI and evaluation suites across supported workflows",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-028",
+        "BRC-035",
+        "BRC-039",
+        "BRC-049",
+        "BRC-073",
+        "BRC-071"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-13",
+        "BR-15",
+        "BR-22",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Native CI matrix, deterministic regressions and opt-in live evaluation"
+      ],
+      "acceptance": [
+        "Offline checks need no provider credentials; live tests have explicit budgets and disclose sample limits.",
+        "Evaluate requirement pass rate, repair behavior, policy violations and evidence completeness separately from model completion."
+      ],
+      "actions": [
+        {
+          "id": "BRC-062-A01",
+          "description": "Expand the early CI baseline into the C++/Rust workflow and provider evaluation matrix.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-062-A02",
+          "description": "Keep deterministic offline checks separate from credentialed live evaluations and record unsupported cells.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-063",
+      "milestone": "M7",
+      "title": "Harden observability, privacy and evidence retention",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-013",
+        "BRC-027",
+        "BRC-032",
+        "BRC-043"
+      ],
+      "requirements": [
+        "BR-18",
+        "BR-19",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Structured event/export formats, redaction and retention tooling"
+      ],
+      "acceptance": [
+        "Progress reflects actual states; telemetry distinguishes observed usage from estimates and unavailable values.",
+        "Retention/cleanup cannot silently invalidate required evidence or leak project content across runs."
+      ],
+      "actions": [
+        {
+          "id": "BRC-063-A01",
+          "description": "Add bounded structured telemetry, redaction and retention controls.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-063-A02",
+          "description": "Exercise deletion/retention behavior without erasing mandatory audit state or exposing secrets.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-064",
+      "milestone": "M7",
+      "title": "Run recovery, isolation and authority adversarial suite",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-014",
+        "BRC-027",
+        "BRC-034",
+        "BRC-041",
+        "BRC-056",
+        "BRC-058",
+        "BRC-059"
+      ],
+      "requirements": [
+        "BR-09",
+        "BR-10",
+        "BR-11",
+        "BR-12",
+        "BR-17",
+        "BR-19",
+        "BR-21"
+      ],
+      "deliverables": [
+        "Crash/cancel/path/injection/concurrency/ambiguous-effect conformance report"
+      ],
+      "acceptance": [
+        "Inject faults before/after each external/local effect and verify known/unknown outcome handling.",
+        "Test credential isolation, malicious repository commands, stale reviews and duplicate approvals on each supported backend.",
+        "Race run/resume processes and simulate an old owner surviving takeover; stale owners cannot dispatch new actions and already-started effects are explicitly reconciled."
+      ],
+      "actions": [
+        {
+          "id": "BRC-064-A01",
+          "description": "Run crash, stale-owner, path escape, injection and delegated-executor adversarial scenarios.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-064-A02",
+          "description": "Record enforceable guarantees and unresolved limits for each supported host backend.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-065",
+      "milestone": "M7",
+      "title": "Verify documentation, examples and delivery traceability",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-026",
+        "BRC-037",
+        "BRC-049",
+        "BRC-057",
+        "BRC-060",
+        "BRC-061",
+        "BRC-072"
+      ],
+      "requirements": [
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "BR-22",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Executable examples, current docs and requirement-to-evidence release matrix"
+      ],
+      "acceptance": [
+        "Validate all example manifests and proposed commands against the implemented version; remove unsupported promises.",
+        "Every requirement has completed acceptance evidence or an explicit release exclusion; source provenance remains available."
+      ],
+      "actions": [
+        {
+          "id": "BRC-065-A01",
+          "description": "Verify examples and CLI documentation against the implemented commands and schemas.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-065-A02",
+          "description": "Regenerate traceability and attach current evidence for every delivered capability.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-066",
+      "milestone": "M7",
+      "title": "Qualify native beta against full engineering scenarios",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-035",
+        "BRC-042",
+        "BRC-057",
+        "BRC-058",
+        "BRC-059",
+        "BRC-061",
+        "BRC-062",
+        "BRC-063",
+        "BRC-064",
+        "BRC-065",
+        "BRC-071",
+        "BRC-072"
+      ],
+      "requirements": [
+        "BR-01",
+        "BR-02",
+        "BR-04",
+        "BR-05",
+        "BR-06",
+        "BR-07",
+        "BR-08",
+        "BR-09",
+        "BR-10",
+        "BR-11",
+        "BR-12",
+        "BR-13",
+        "BR-14",
+        "BR-15",
+        "BR-16",
+        "BR-17",
+        "BR-18",
+        "BR-19",
+        "BR-20",
+        "BR-21",
+        "BR-22",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Beta qualification report with reproducible scenarios and known limitations"
+      ],
+      "acceptance": [
+        "Complete representative C++ and Rust feature/defect/performance/integration workflows with Claude and GPT under stated limits.",
+        "Verify architecture/docs/PoC and configured staging delivery paths; publish no broad correctness, speed or production-readiness claim beyond evidence."
+      ],
+      "actions": [
+        {
+          "id": "BRC-066-A01",
+          "description": "Execute the declared beta scenario matrix and resolve release-blocking findings.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-066-A02",
+          "description": "Publish the local qualification bundle with support limits and outstanding issues; distribution requires its own authorized action.",
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "BRC-067",
+      "milestone": "M0",
+      "title": "Close foundation decisions from storage and process evidence",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-005",
+        "BRC-006",
+        "BRC-073"
+      ],
+      "requirements": [
+        "BR-01",
+        "BR-10",
+        "BR-11",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Accepted core/storage/process ADRs and supported-host matrix",
+        "Foundation experiment results and M1 admission record"
+      ],
+      "actions": [
+        {
+          "id": "BRC-067-A01",
+          "description": "Compare the provisional implementation against documented ownership, cancellation, storage, dependency and portability criteria; use a bounded C++ comparison only if a material question remains.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-067-A02",
+          "description": "Accept one core language and storage/isolation choices, or record a failed criterion with a revised experiment; migrate the small skeleton before M1 if the core choice changes.",
+          "status": "verified"
+        }
+      ],
+      "acceptance": [
+        "Every accepted platform/control claim references an executed experiment; untested platforms remain unverified.",
+        "Native skeleton and local checks pass in the selected language; final choices no longer precede the experiments that justify them."
+      ],
+      "evidence": [
+        "planning/records/BRC-067.md"
+      ]
+    },
+    {
+      "id": "BRC-068",
+      "milestone": "M1",
+      "title": "Define versioned skill packages and validation contracts",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-004",
+        "BRC-009"
+      ],
+      "requirements": [
+        "BR-06",
+        "BR-09",
+        "BR-18",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Native skill manifest contract and valid/invalid package fixtures"
+      ],
+      "actions": [
+        {
+          "id": "BRC-068-A01",
+          "description": "Define skill identity/version, entrypoint, bounded references, applicability, requested tools and expected outputs.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-068-A02",
+          "description": "Validate local package paths, versions, reference/dependency cycles and content limits; treat requested tools as requests rather than grants.",
+          "status": "verified"
+        }
+      ],
+      "acceptance": [
+        "Reject unknown fields/versions, escaping symlinks, traversal, missing references and cyclic dependencies.",
+        "A package requesting unauthorized tools cannot broaden effective authority; skill text never executes as a script."
+      ],
+      "evidence": [
+        "planning/records/BRC-014-068.md"
+      ]
+    },
+    {
+      "id": "BRC-069",
+      "milestone": "M2",
+      "title": "Load and select skills with reproducible context",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-068",
+        "BRC-013",
+        "BRC-017"
+      ],
+      "requirements": [
+        "BR-08",
+        "BR-18",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Deterministic local skill loader/selector and run skill-lock record"
+      ],
+      "actions": [
+        {
+          "id": "BRC-069-A01",
+          "description": "Resolve explicit and applicable skills from the frozen project configuration, with documented conflict and disablement behavior.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-069-A02",
+          "description": "Record versions/digests and selected references within context limits; route all resulting proposals through normal policy.",
+          "status": "verified"
+        }
+      ],
+      "acceptance": [
+        "The same package/configuration snapshot resolves the same ordered skill set; changed content produces a new identity.",
+        "Missing/disabled required skills and unresolved rule conflicts are explicit failures; optional exclusions are reported."
+      ],
+      "evidence": [
+        "planning/records/BRC-023-069.md"
+      ]
+    },
+    {
+      "id": "BRC-070",
+      "milestone": "M2",
+      "title": "Author initial native engineering skills",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-069",
+        "BRC-018",
+        "BRC-021",
+        "BRC-022"
+      ],
+      "requirements": [
+        "BR-02",
+        "BR-04",
+        "BR-13",
+        "BR-14",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Original decomposition, C++, Rust, test-design and review skill packages"
+      ],
+      "actions": [
+        {
+          "id": "BRC-070-A01",
+          "description": "Write focused procedures and references for the initial fixture workflows, separating instruction guidance from executable acceptance checks.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-070-A02",
+          "description": "Validate each package and exercise loading/output contracts in both language fixtures; preserve project standard/MSRV and dependency constraints.",
+          "status": "verified"
+        }
+      ],
+      "acceptance": [
+        "Both offline fixture runs record the actual skills used and their content identities.",
+        "Skill guidance cannot replace real build/test evidence, weaken a mandatory check or authorize an external effect."
+      ],
+      "evidence": [
+        "planning/records/BRC-019-070.md"
+      ]
+    },
+    {
+      "id": "BRC-071",
+      "milestone": "M4",
+      "title": "Evaluate skills and extend engineering skill coverage",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-070",
+        "BRC-036",
+        "BRC-039",
+        "BRC-043"
+      ],
+      "requirements": [
+        "BR-05",
+        "BR-14",
+        "BR-22",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Skill evaluation cases, version-change policy and architecture/design/PoC skill packages"
+      ],
+      "actions": [
+        {
+          "id": "BRC-071-A01",
+          "description": "Create known-defect, clean-control and conflicting-instruction cases with expected findings and false-positive tracking.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-071-A02",
+          "description": "Evaluate skill revisions on recorded models/inputs where available; retain offline loader checks separately from behavioral model evaluations.",
+          "status": "planned"
+        }
+      ],
+      "acceptance": [
+        "Seeded defects and clean controls are scored with recorded configuration; no quality-improvement claim follows from package validation alone.",
+        "A skill revision cannot silently replace the package used by an existing run; evaluation gaps remain explicit."
+      ]
+    },
+    {
+      "id": "BRC-072",
+      "milestone": "M7",
+      "title": "Export skills to supported assistant hosts",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-071",
+        "BRC-058"
+      ],
+      "requirements": [
+        "BR-17",
+        "BR-18",
+        "BR-23"
+      ],
+      "deliverables": [
+        "Project-scoped Claude/Codex skill export with compatibility manifest"
+      ],
+      "actions": [
+        {
+          "id": "BRC-072-A01",
+          "description": "Generate host-specific instruction packages from canonical skills and report unsupported metadata or behaviors.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-072-A02",
+          "description": "Preview output paths and write only to the selected destination; preserve unrelated host configuration and record export provenance.",
+          "status": "planned"
+        }
+      ],
+      "acceptance": [
+        "Exports do not alter global assistant configuration or imply installation of tool binaries/MCP servers.",
+        "Host-produced results still pass Brainiac policy and verification; unsupported host enforcement is disclosed."
+      ]
+    },
+    {
+      "id": "BRC-073",
+      "milestone": "M0",
+      "title": "Establish local native checks and initial CI configuration",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-003",
+        "BRC-004"
+      ],
+      "requirements": [
+        "BR-01",
+        "BR-13",
+        "BR-22"
+      ],
+      "deliverables": [
+        "Native format/build/test entrypoints and initial CI configuration",
+        "Fixture conventions and local check record"
+      ],
+      "actions": [
+        {
+          "id": "BRC-073-A01",
+          "description": "Define deterministic local checks for the native skeleton and protocol fixtures using the selected toolchain.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-073-A02",
+          "description": "Add the initial CI configuration for those same checks; distinguish locally executed checks from unrun remote jobs.",
+          "status": "verified"
+        }
+      ],
+      "acceptance": [
+        "A documented local command builds and tests the skeleton and catches a deliberately malformed protocol fixture.",
+        "No credentials or live model calls are required for the default checks; no unexecuted remote matrix is labeled passing."
+      ],
+      "evidence": [
+        "planning/records/BRC-005-073.md"
+      ]
+    },
+    {
+      "id": "BRC-074",
+      "milestone": "K1",
+      "title": "Consolidate the C++ kit, the Rust kit and the engine into one repository",
+      "status": "verified",
+      "priority": "required-for-milestone",
+      "depends_on": [],
+      "requirements": [
+        "BR-24"
+      ],
+      "deliverables": [
+        "One kit tree (kit/.claude) with shared rules, per-language rules, 35 skills, 22 commands, 18 agents and 7 hooks",
+        "One gate (make check) and one documentation set",
+        "File-by-file audit of the three source trees"
+      ],
+      "actions": [
+        {
+          "id": "BRC-074-A01",
+          "description": "Copy the engine byte-identical and confirm its checks pass before any other change.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-074-A02",
+          "description": "Merge the two kits into one tree, with language rules scoped by path and one manifest of file owners.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-074-A03",
+          "description": "Merge the hooks and their tests; make the build-output allowlist depend on the repository's language; make the no-jq fallback work on BSD sed.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-074-A04",
+          "description": "Write the documentation from zero and check it against the repository.",
+          "status": "verified"
+        },
+        {
+          "id": "BRC-074-A05",
+          "description": "Review the engine code and record findings.",
+          "status": "verified"
+        }
+      ],
+      "acceptance": [
+        "make check passes: the engine's checks are unchanged and the kit structure, hook and documentation checks pass.",
+        "Every hook rule of both kits is kept: what a guard blocks is the union, what it allows depends on the repository's language, and each has a test in both directions.",
+        "Every file of the three source trees is accounted for in docs/consolidation-audit.md."
+      ],
+      "evidence": [
+        "planning/records/BRC-074.md"
+      ]
+    },
+    {
+      "id": "BRC-075",
+      "milestone": "K1",
+      "title": "Install, upgrade and check the kit from the CLI",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-074"
+      ],
+      "requirements": [
+        "BR-24"
+      ],
+      "deliverables": [
+        "brainiac kit list, init, adopt, upgrade and doctor commands that read kit/manifest.json",
+        "A lock file (.claude/brainiac/kit.lock.json) recording the version, the languages and the hash of every installed file"
+      ],
+      "actions": [
+        {
+          "id": "BRC-075-A01",
+          "description": "Define the lock file and the install plan as versioned schemas.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-075-A02",
+          "description": "Implement list and init with tests against fixture repositories.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-075-A03",
+          "description": "Implement adopt for repositories that already have .claude or AGENTS.md.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-075-A04",
+          "description": "Implement upgrade with detection of locally changed files, and doctor.",
+          "status": "planned"
+        }
+      ],
+      "acceptance": [
+        "init with one language copies only core files and that language's files; a second run changes nothing.",
+        "adopt never replaces an existing file: it inserts only the marked section into AGENTS.md, merges settings and reports every file it left alone.",
+        "upgrade replaces only files whose hash still equals the locked hash and reports files the user changed without touching them.",
+        "doctor is read-only and exits 3 on a problem."
+      ]
+    },
+    {
+      "id": "BRC-076",
+      "milestone": "K1",
+      "title": "Give the kit's skills engine manifests",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-074",
+        "BRC-068"
+      ],
+      "requirements": [
+        "BR-24"
+      ],
+      "deliverables": [
+        "A brainiac-skill manifest for each kit skill, generated and checked",
+        "brainiac skill check passing on the kit's skills"
+      ],
+      "actions": [
+        {
+          "id": "BRC-076-A01",
+          "description": "Map the kit's SKILL.md headers and reference files to the engine's skill manifest fields.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-076-A02",
+          "description": "Generate the manifests and add a staleness check.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-076-A03",
+          "description": "Add selection fixtures for one C++ and one Rust task.",
+          "status": "planned"
+        }
+      ],
+      "acceptance": [
+        "Every kit skill validates with brainiac skill check.",
+        "brainiac skill select can choose kit skills for a C++ or a Rust task from a fixture request.",
+        "A manifest that no longer matches its skill's files fails make check."
+      ]
+    },
+    {
+      "id": "BRC-077",
+      "milestone": "K1",
+      "title": "Record provenance for adapted skill content",
+      "status": "planned",
+      "priority": "required-for-milestone",
+      "depends_on": [
+        "BRC-076"
+      ],
+      "requirements": [
+        "BR-24"
+      ],
+      "deliverables": [
+        "A provenance value for content adapted from another project, with its licence and source",
+        "THIRD-PARTY-NOTICES.md generated from the manifests"
+      ],
+      "actions": [
+        {
+          "id": "BRC-077-A01",
+          "description": "Extend the skill manifest schema with an adapted provenance value without breaking v1 manifests.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-077-A02",
+          "description": "Record source and licence for the adapted kit content.",
+          "status": "planned"
+        },
+        {
+          "id": "BRC-077-A03",
+          "description": "Generate the notices file and check it.",
+          "status": "planned"
+        }
+      ],
+      "acceptance": [
+        "Every skill file adapted from another project names its source and licence in its manifest.",
+        "The notices file is generated and a missing notice fails make check."
+      ]
+    }
+  ],
+  "revision": 3,
+  "execution_policy": {
+    "order": "Milestone order M0 through M7 for the engine; task dependencies determine order within each milestone. K1 (the kit) depends on no engine milestone after M1 and proceeds beside them.",
+    "readiness": "All task dependencies verified and prior milestone exit accepted; planned actions are not execution authority.",
+    "progress": "Record implementation and check evidence before changing task/action status; retain failures and unavailable checks.",
+    "scope": "Local development. External operations require authority for the specific action."
+  },
+  "execution_waves": [
+    {
+      "id": "M0-W01",
+      "milestone": "M0",
+      "tasks": [
+        "BRC-001"
+      ]
+    },
+    {
+      "id": "M0-W02",
+      "milestone": "M0",
+      "tasks": [
+        "BRC-002",
+        "BRC-003"
+      ]
+    },
+    {
+      "id": "M0-W03",
+      "milestone": "M0",
+      "tasks": [
+        "BRC-004",
+        "BRC-006"
+      ]
+    },
+    {
+      "id": "M0-W04",
+      "milestone": "M0",
+      "tasks": [
+        "BRC-005",
+        "BRC-073"
+      ]
+    },
+    {
+      "id": "M0-W05",
+      "milestone": "M0",
+      "tasks": [
+        "BRC-067"
+      ]
+    },
+    {
+      "id": "M1-W01",
+      "milestone": "M1",
+      "tasks": [
+        "BRC-007",
+        "BRC-010"
+      ]
+    },
+    {
+      "id": "M1-W02",
+      "milestone": "M1",
+      "tasks": [
+        "BRC-008",
+        "BRC-011"
+      ]
+    },
+    {
+      "id": "M1-W03",
+      "milestone": "M1",
+      "tasks": [
+        "BRC-009",
+        "BRC-012",
+        "BRC-013"
+      ]
+    },
+    {
+      "id": "M1-W04",
+      "milestone": "M1",
+      "tasks": [
+        "BRC-014",
+        "BRC-068"
+      ]
+    },
+    {
+      "id": "M1-W05",
+      "milestone": "M1",
+      "tasks": [
+        "BRC-015",
+        "BRC-016"
+      ]
+    },
+    {
+      "id": "M2-W01",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-017",
+        "BRC-021",
+        "BRC-022"
+      ]
+    },
+    {
+      "id": "M2-W02",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-023",
+        "BRC-069"
+      ]
+    },
+    {
+      "id": "M2-W03",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-018"
+      ]
+    },
+    {
+      "id": "M2-W04",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-019",
+        "BRC-070"
+      ]
+    },
+    {
+      "id": "M2-W05",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-020"
+      ]
+    },
+    {
+      "id": "M2-W06",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-024",
+        "BRC-025",
+        "BRC-027"
+      ]
+    },
+    {
+      "id": "M2-W07",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-026"
+      ]
+    },
+    {
+      "id": "M2-W08",
+      "milestone": "M2",
+      "tasks": [
+        "BRC-028"
+      ]
+    },
+    {
+      "id": "M3-W01",
+      "milestone": "M3",
+      "tasks": [
+        "BRC-029"
+      ]
+    },
+    {
+      "id": "M3-W02",
+      "milestone": "M3",
+      "tasks": [
+        "BRC-032",
+        "BRC-033",
+        "BRC-034"
+      ]
+    },
+    {
+      "id": "M3-W03",
+      "milestone": "M3",
+      "tasks": [
+        "BRC-030",
+        "BRC-031"
+      ]
+    },
+    {
+      "id": "M3-W04",
+      "milestone": "M3",
+      "tasks": [
+        "BRC-035"
+      ]
+    },
+    {
+      "id": "M4-W01",
+      "milestone": "M4",
+      "tasks": [
+        "BRC-036"
+      ]
+    },
+    {
+      "id": "M4-W02",
+      "milestone": "M4",
+      "tasks": [
+        "BRC-037",
+        "BRC-039",
+        "BRC-040"
+      ]
+    },
+    {
+      "id": "M4-W03",
+      "milestone": "M4",
+      "tasks": [
+        "BRC-038",
+        "BRC-041",
+        "BRC-042",
+        "BRC-043"
+      ]
+    },
+    {
+      "id": "M4-W04",
+      "milestone": "M4",
+      "tasks": [
+        "BRC-071"
+      ]
+    },
+    {
+      "id": "M5-W01",
+      "milestone": "M5",
+      "tasks": [
+        "BRC-044"
+      ]
+    },
+    {
+      "id": "M5-W02",
+      "milestone": "M5",
+      "tasks": [
+        "BRC-045",
+        "BRC-046",
+        "BRC-048"
+      ]
+    },
+    {
+      "id": "M5-W03",
+      "milestone": "M5",
+      "tasks": [
+        "BRC-047"
+      ]
+    },
+    {
+      "id": "M5-W04",
+      "milestone": "M5",
+      "tasks": [
+        "BRC-049"
+      ]
+    },
+    {
+      "id": "M6-W01",
+      "milestone": "M6",
+      "tasks": [
+        "BRC-050"
+      ]
+    },
+    {
+      "id": "M6-W02",
+      "milestone": "M6",
+      "tasks": [
+        "BRC-051",
+        "BRC-052",
+        "BRC-053"
+      ]
+    },
+    {
+      "id": "M6-W03",
+      "milestone": "M6",
+      "tasks": [
+        "BRC-054"
+      ]
+    },
+    {
+      "id": "M6-W04",
+      "milestone": "M6",
+      "tasks": [
+        "BRC-055"
+      ]
+    },
+    {
+      "id": "M6-W05",
+      "milestone": "M6",
+      "tasks": [
+        "BRC-056"
+      ]
+    },
+    {
+      "id": "M6-W06",
+      "milestone": "M6",
+      "tasks": [
+        "BRC-057"
+      ]
+    },
+    {
+      "id": "M7-W01",
+      "milestone": "M7",
+      "tasks": [
+        "BRC-058",
+        "BRC-059",
+        "BRC-060",
+        "BRC-061",
+        "BRC-062",
+        "BRC-063"
+      ]
+    },
+    {
+      "id": "M7-W02",
+      "milestone": "M7",
+      "tasks": [
+        "BRC-064",
+        "BRC-072"
+      ]
+    },
+    {
+      "id": "M7-W03",
+      "milestone": "M7",
+      "tasks": [
+        "BRC-065"
+      ]
+    },
+    {
+      "id": "M7-W04",
+      "milestone": "M7",
+      "tasks": [
+        "BRC-066"
+      ]
+    },
+    {
+      "id": "K1-W01",
+      "milestone": "K1",
+      "tasks": [
+        "BRC-074"
+      ]
+    },
+    {
+      "id": "K1-W02",
+      "milestone": "K1",
+      "tasks": [
+        "BRC-075",
+        "BRC-076"
+      ]
+    },
+    {
+      "id": "K1-W03",
+      "milestone": "K1",
+      "tasks": [
+        "BRC-077"
+      ]
+    }
+  ]
+}

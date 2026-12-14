@@ -1,0 +1,357 @@
+{
+  "$defs": {
+    "Acceptance": {
+      "additionalProperties": false,
+      "properties": {
+        "given": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/Method"
+        },
+        "oracle": {
+          "type": "string"
+        },
+        "then": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "given",
+        "when",
+        "then",
+        "method",
+        "oracle"
+      ],
+      "type": "object"
+    },
+    "Assumption": {
+      "additionalProperties": false,
+      "properties": {
+        "consequence": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement",
+        "consequence"
+      ],
+      "type": "object"
+    },
+    "Draft": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "type": "string"
+        },
+        "assumptions": {
+          "items": {
+            "$ref": "#/$defs/Assumption"
+          },
+          "type": "array"
+        },
+        "gaps": {
+          "items": {
+            "$ref": "#/$defs/Gap"
+          },
+          "type": "array"
+        },
+        "nonGoals": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "projectChanges": {
+          "items": {
+            "$ref": "#/$defs/SettingChange"
+          },
+          "type": "array"
+        },
+        "proposedConstraints": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "$ref": "#/$defs/Requirement"
+          },
+          "type": "array"
+        },
+        "scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "scope",
+        "nonGoals",
+        "proposedConstraints",
+        "requirements",
+        "assumptions",
+        "gaps",
+        "projectChanges"
+      ],
+      "type": "object"
+    },
+    "Gap": {
+      "additionalProperties": false,
+      "properties": {
+        "consequence": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "question": {
+          "type": "string"
+        },
+        "requirements": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "question",
+        "consequence",
+        "requirements"
+      ],
+      "type": "object"
+    },
+    "Input": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "type": "string"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "type": "string"
+        },
+        "needs": {
+          "description": "Optional operator-authored anchors. With none, the entire request is one anchor.",
+          "items": {
+            "$ref": "#/$defs/Need"
+          },
+          "type": "array"
+        },
+        "nonGoals": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "project": {
+          "type": "string"
+        },
+        "questions": {
+          "items": {
+            "$ref": "#/$defs/Need"
+          },
+          "type": "array"
+        },
+        "request": {
+          "type": "string"
+        },
+        "revision": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "skills": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "task": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "id",
+        "project",
+        "task",
+        "revision",
+        "request",
+        "needs",
+        "nonGoals",
+        "constraints",
+        "questions",
+        "skills"
+      ],
+      "type": "object"
+    },
+    "Method": {
+      "enum": [
+        "test",
+        "inspection",
+        "analysis",
+        "benchmark"
+      ],
+      "type": "string"
+    },
+    "Need": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement"
+      ],
+      "type": "object"
+    },
+    "Requirement": {
+      "additionalProperties": false,
+      "properties": {
+        "acceptance": {
+          "items": {
+            "$ref": "#/$defs/Acceptance"
+          },
+          "type": "array"
+        },
+        "assumptions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "description": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "mandatory": {
+          "type": "boolean"
+        },
+        "userNeeds": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "description",
+        "mandatory",
+        "userNeeds",
+        "assumptions",
+        "acceptance"
+      ],
+      "type": "object"
+    },
+    "SettingChange": {
+      "additionalProperties": false,
+      "properties": {
+        "proposed": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "setting": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "setting",
+        "proposed",
+        "reason"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "candidate": {
+      "type": "string"
+    },
+    "configuration": {
+      "type": "string"
+    },
+    "discovery": {
+      "type": "string"
+    },
+    "input": {
+      "type": "string"
+    },
+    "operatorInput": {
+      "$ref": "#/$defs/Input"
+    },
+    "preparation": {
+      "type": "string"
+    },
+    "proposed": {
+      "$ref": "#/$defs/Draft"
+    },
+    "protectedConstraints": true,
+    "reasoningRequest": {
+      "type": "string"
+    },
+    "run": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "string"
+    },
+    "skillLock": {
+      "type": "string"
+    },
+    "task": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "run",
+    "task",
+    "candidate",
+    "configuration",
+    "input",
+    "discovery",
+    "skillLock",
+    "preparation",
+    "reasoningRequest",
+    "operatorInput",
+    "protectedConstraints",
+    "proposed"
+  ],
+  "title": "FeatureSpec",
+  "type": "object"
+}

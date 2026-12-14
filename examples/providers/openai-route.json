@@ -1,0 +1,7 @@
+{
+  "provider": "openai",
+  "model": "test-model",
+  "tools": [
+    "structured_reply"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "apiVersion": "brainiac-verification-profile/v1",
+  "id": "feature.standard",
+  "risk": "standard",
+  "toolchain": "0000000000000000000000000000000000000000000000000000000000000000",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "checks": [
+        "build",
+        "behavior-tests"
+      ]
+    }
+  ],
+  "optionalChecks": [
+    "benchmark"
+  ],
+  "performanceRequired": false
+}

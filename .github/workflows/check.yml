@@ -1,0 +1,35 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # The engine's sandbox is macOS Seatbelt (/usr/bin/sandbox-exec), so its tests need macOS.
+  engine:
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: rustc --version --verbose && cargo --version
+      - name: Fetch locked dependencies
+        run: cargo fetch --locked
+      - name: Check everything
+        run: make check
+
+  # The kit's scripts must also run on Linux, where sed, awk and bash differ from macOS.
+  kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the kit and the documentation
+        run: make check-kit

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "success",
+    "status": 0,
+    "outcomes": [
+      "proposal"
+    ]
+  },
+  {
+    "name": "plan",
+    "status": 0,
+    "outcomes": [
+      "plan_draft"
+    ]
+  },
+  {
+    "name": "refusal",
+    "status": 0,
+    "outcomes": [
+      "refusal"
+    ]
+  },
+  {
+    "name": "malformed",
+    "status": 3,
+    "outcomes": [
+      "invalid_output"
+    ]
+  },
+  {
+    "name": "invalid-tool",
+    "status": 3,
+    "outcomes": [
+      "invalid_output"
+    ]
+  },
+  {
+    "name": "forged-result",
+    "status": 3,
+    "outcomes": [
+      "invalid_output"
+    ]
+  },
+  {
+    "name": "defect-repair",
+    "status": 0,
+    "outcomes": [
+      "proposal",
+      "proposal"
+    ]
+  }
+]

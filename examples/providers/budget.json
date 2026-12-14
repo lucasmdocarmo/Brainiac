@@ -1,0 +1,26 @@
+{
+  "apiVersion": "brainiac-provider-budget/v1",
+  "roles": {
+    "planner": [
+      {
+        "provider": "offline-fixture",
+        "model": "contract-fixture",
+        "tools": [
+          "action",
+          "structured_reply"
+        ]
+      }
+    ]
+  },
+  "allowFallback": false,
+  "limits": {
+    "maxTurns": 3,
+    "maxRequests": 3,
+    "maxConcurrency": 1,
+    "wallTimeMs": 600000,
+    "requestTimeMs": 5000,
+    "outputBytes": 12288,
+    "requestOutputBytes": 4096,
+    "observedTokens": null
+  }
+}

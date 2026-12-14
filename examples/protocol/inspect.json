@@ -1,0 +1,21 @@
+{
+  "schema": "brainiac-protocol/v1",
+  "body": {
+    "request": {
+      "id": "action:inspect",
+      "task": "task:1",
+      "run": "run:1",
+      "snapshot": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "operation": {
+        "inspect/v1": {
+          "paths": [
+            "src/lib.rs"
+          ]
+        }
+      },
+      "effects": [
+        "read_source"
+      ]
+    }
+  }
+}

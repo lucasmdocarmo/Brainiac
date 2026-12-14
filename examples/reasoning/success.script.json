@@ -1,0 +1,10 @@
+{
+  "apiVersion": "brainiac-script/v1",
+  "name": "success",
+  "steps": [
+    {
+      "request": "17c10d641d0b4981c07060b4f2e9ff5cecf2201ec49652c343b2a1a7805b9f17",
+      "output": "{\"body\":{\"request\":{\"effects\":[\"read_source\"],\"id\":\"action:inspect\",\"operation\":{\"inspect/v1\":{\"paths\":[\"src/lib.rs\"]}},\"run\":\"run:fixture\",\"snapshot\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"task\":\"task:parse\"}},\"schema\":\"brainiac-protocol/v1\"}"
+    }
+  ]
+}

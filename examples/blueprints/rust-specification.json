@@ -1,0 +1,90 @@
+{
+  "apiVersion": "brainiac/v1",
+  "kind": "ProjectBlueprint",
+  "metadata": {
+    "name": "rust-specification-fixture",
+    "revision": 1
+  },
+  "project": {
+    "root": ".",
+    "language": "rust",
+    "toolchainPolicy": "preserve-project",
+    "dirtyTreePolicy": "snapshot-with-exclusions",
+    "editionPolicy": "preserve-project",
+    "msrvPolicy": "preserve-project"
+  },
+  "workflow": {
+    "id": "engineering.feature",
+    "version": "1",
+    "definition": "../workflows/feature.json"
+  },
+  "adapters": {
+    "buildTest": {
+      "id": "cargo",
+      "contract": "1",
+      "profile": "project-declared-cargo"
+    },
+    "reasoning": {
+      "id": "scripted",
+      "contract": "1"
+    }
+  },
+  "execution": {
+    "workspace": "isolated",
+    "concurrentMutations": 1,
+    "repairLimit": 3,
+    "wallTimeSeconds": 1800,
+    "requiredIsolation": [
+      "filesystem",
+      "process-tree",
+      "network"
+    ]
+  },
+  "policy": {
+    "requestedEffects": [
+      "repository.read",
+      "workspace.patch",
+      "process.build",
+      "process.test",
+      "artifact.write"
+    ],
+    "network": "deny",
+    "dependencyInstallation": "deny",
+    "remotePublication": "deny",
+    "deployment": "deny",
+    "sourcePatchPaths": [
+      "src/**",
+      "tests/**",
+      "docs/**"
+    ],
+    "processWritablePaths": [
+      ".brainiac-build/**",
+      ".brainiac-tmp/**"
+    ],
+    "processSourceAccess": "read-only-unless-separately-granted"
+  },
+  "verification": {
+    "required": [
+      "build",
+      "behavior-tests",
+      "review",
+      "requirement-coverage"
+    ],
+    "evidenceBinding": "candidate-and-configuration-digest",
+    "performance": "only-when-required"
+  },
+  "artifacts": {
+    "required": [
+      "requirements",
+      "plan",
+      "patch",
+      "check-results",
+      "review",
+      "delivery-manifest"
+    ]
+  },
+  "governance": {
+    "checks": null,
+    "skills": "governance/skills-planning.json"
+  }
+}

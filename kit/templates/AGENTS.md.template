@@ -1,0 +1,11 @@
+# AGENTS.md
+
+Instructions for AI coding agents (Claude Code, Codex, GitHub Copilot, Cursor) working in **{{NAME}}**.
+This file is canonical: Claude Code reads it through CLAUDE.md, and the Copilot and Cursor files point here.
+Write this repo's own rules in it (architecture, conventions, workflow); they win over the Brainiac defaults.
+
+## Project
+
+<!-- This repo's architecture, conventions, build and test notes, owners. -->
+
+{{BRAINIAC}}

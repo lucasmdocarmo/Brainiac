@@ -1,0 +1,7 @@
+{
+  "apiVersion": "brainiac-provider-http/v1",
+  "maxOutputTokens": 1024,
+  "maxWireBytes": 262144,
+  "maxWireEvents": 1024,
+  "anthropicVersion": "2026-10-21"
+}

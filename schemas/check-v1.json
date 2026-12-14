@@ -1,0 +1,203 @@
+{
+  "$defs": {
+    "Adapter": {
+      "enum": [
+        "cargo",
+        "cmake_ctest"
+      ],
+      "type": "string"
+    },
+    "CommandSpec": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "type": "string"
+        },
+        "argv": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "buildDirectory": {
+          "type": "string"
+        },
+        "cwd": {
+          "type": "string"
+        },
+        "env": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "executable": {
+          "type": "string"
+        },
+        "executableSha256": {
+          "type": "string"
+        },
+        "isolation": {
+          "type": "string"
+        },
+        "outputLimit": {
+          "format": "uint",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "scratchDirectory": {
+          "type": "string"
+        },
+        "sourceReads": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "timeoutMs": {
+          "format": "uint64",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "executable",
+        "executableSha256",
+        "argv",
+        "env",
+        "sourceReads",
+        "buildDirectory",
+        "scratchDirectory",
+        "cwd",
+        "timeoutMs",
+        "outputLimit",
+        "isolation"
+      ],
+      "type": "object"
+    },
+    "Phase": {
+      "enum": [
+        "configure",
+        "build",
+        "test"
+      ],
+      "type": "string"
+    },
+    "Tool": {
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "type": "object"
+    },
+    "Toolchain": {
+      "additionalProperties": false,
+      "properties": {
+        "apiVersion": {
+          "type": "string"
+        },
+        "environment": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "readRoots": {
+          "description": "Immutable operator-maintained SDK/library directories or runtime files.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "rustChannel": {
+          "description": "Operator's installed-toolchain mapping, compared to the target pin.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "tools": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Tool"
+          },
+          "description": "Logical tool names resolve only to these pinned installed binaries.",
+          "type": "object"
+        }
+      },
+      "required": [
+        "apiVersion",
+        "tools",
+        "readRoots",
+        "environment"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapter": {
+      "$ref": "#/$defs/Adapter"
+    },
+    "apiVersion": {
+      "type": "string"
+    },
+    "buildInput": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "candidate": {
+      "type": "string"
+    },
+    "command": {
+      "$ref": "#/$defs/CommandSpec"
+    },
+    "configuration": {
+      "type": "string"
+    },
+    "dependencies": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "observations": {
+      "description": "Static declarations; actual output remains the executed check evidence."
+    },
+    "phase": {
+      "$ref": "#/$defs/Phase"
+    },
+    "run": {
+      "type": "string"
+    },
+    "toolchain": {
+      "$ref": "#/$defs/Toolchain"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "adapter",
+    "phase",
+    "dependencies",
+    "candidate",
+    "configuration",
+    "run",
+    "command",
+    "toolchain",
+    "observations"
+  ],
+  "title": "Check",
+  "type": "object"
+}

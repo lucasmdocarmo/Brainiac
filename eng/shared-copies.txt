@@ -1,0 +1,13 @@
+# Reference files that exist, byte for byte, in more than one skill.
+# A skill is self-contained (a plugin skill and an engine skill package cannot read a sibling's
+# files), so these are copies on purpose. eng/check-kit.sh fails when the copies in a line differ.
+# Format: <file name> <skill> <skill> ...
+benchmarking-and-statistics.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+compiler-internals.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+cpp-hot-path-semantics.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+defect-taxonomy.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+design-patterns.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+exception-safety.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+templates-and-compile-time.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+testing-and-correctness.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering
+value-semantics-and-lifetime.md advanced-cpp-engineering code-reviewer-cpp low-latency-hpc-engineering

@@ -1,0 +1,10 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "fixture-debug",
+      "generator": "Unix Makefiles",
+      "cacheVariables": {"CMAKE_BUILD_TYPE": "Debug"}
+    }
+  ]
+}

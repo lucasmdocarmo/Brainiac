@@ -1,0 +1,30 @@
+# CLAUDE.md
+
+{{NAME}}: a {{LANGUAGE}} project that follows **Brainiac**.
+
+**Stack:** {{STACK}}
+
+@AGENTS.md
+@.claude/brainiac/BRAINIAC.md
+{{LANGUAGE_IMPORTS}}
+
+## Commands
+
+```bash
+{{COMMANDS}}
+{{RUN}}
+```
+
+## Layout
+
+```
+{{LAYOUT}}
+```
+
+## Project notes
+
+{{NOTES_HINT}}
+
+## Code Review Rules
+
+{{REVIEW_HINT}}

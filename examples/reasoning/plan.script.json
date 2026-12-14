@@ -1,0 +1,10 @@
+{
+  "apiVersion": "brainiac-script/v1",
+  "name": "plan",
+  "steps": [
+    {
+      "request": "3b74976aac4d0992fd7f935d600b4ce84839562b8e2e6610813b056f2496b12a",
+      "output": "{\"body\":{\"plan_draft\":{\"artifacts\":[\"src/lib.rs\",\"tests/parse.rs\"],\"check_profile\":\"project-declared-cargo\",\"id\":\"plan:parse\",\"revision\":1,\"spec_digest\":\"cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc\",\"specification\":\"spec:parse\",\"tasks\":[\"task:parse\",\"task:verify\"]}},\"schema\":\"brainiac-reasoning/v1\"}"
+    }
+  ]
+}

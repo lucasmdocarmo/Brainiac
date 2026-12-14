@@ -1,0 +1,12 @@
+{
+  "apiVersion": "brainiac-patch/v1",
+  "base": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "changes": [
+    {
+      "path": "src/lib.rs",
+      "before": null,
+      "after": "pub fn parse_bounded(input: &str, max: u64) -> Option<u64> {\n    if input.is_empty() || input.len() >= 20 { return None; }\n    let mut value = 0u64;\n    for byte in input.bytes() {\n        if !byte.is_ascii_digit() { return None; }\n        value = value.checked_mul(10)?.checked_add(u64::from(byte - b'0'))?;\n        if value > max { return None; }\n    }\n    Some(value)\n}\n",
+      "executable": false
+    }
+  ]
+}

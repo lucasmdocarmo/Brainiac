@@ -1,0 +1,17 @@
+{
+  "name": "brainiac",
+  "displayName": "Brainiac for C++ and Rust",
+  "version": "0.5.0",
+  "description": "Brainiac: a safety and engineering kit for C++ and Rust repositories. Guard hooks (destructive git, deletes outside build output, installs and uploads that leave the repo, Claude API billing, edits to secrets and lockfiles), format-on-edit and test-summary hooks, 35 skills, 22 commands and 18 review and debugging agents, each language's set kept apart by name (cpp-*, rust-*).",
+  "author": {
+    "name": "Brainiac"
+  },
+  "keywords": [
+    "cpp",
+    "rust",
+    "brainiac",
+    "safety",
+    "code-review",
+    "low-latency"
+  ]
+}

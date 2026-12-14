@@ -1,0 +1,11 @@
+{
+  "binding": {
+    "candidate": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "configuration": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "tool": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  "attempt": "attempt:example",
+  "producer": "fixture",
+  "kind": "check",
+  "result": "passed"
+}

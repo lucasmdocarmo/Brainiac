@@ -1,0 +1,52 @@
+{
+  "apiVersion": "brainiac-plan/v1",
+  "revision": 1,
+  "workflowSha256": "4db8205844c509b4bc3256a127ad526c8f827fa93a0dc1eec14c6b2f2a0ab8e5",
+  "requirements": [
+    "REQ-001"
+  ],
+  "tasks": [
+    {
+      "step": "inspect",
+      "requirements": [
+        "REQ-001"
+      ]
+    },
+    {
+      "step": "specify",
+      "requirements": [
+        "REQ-001"
+      ]
+    },
+    {
+      "step": "design",
+      "requirements": [
+        "REQ-001"
+      ]
+    },
+    {
+      "step": "implement",
+      "requirements": [
+        "REQ-001"
+      ]
+    },
+    {
+      "step": "verify",
+      "requirements": [
+        "REQ-001"
+      ]
+    },
+    {
+      "step": "review",
+      "requirements": [
+        "REQ-001"
+      ]
+    },
+    {
+      "step": "deliver",
+      "requirements": [
+        "REQ-001"
+      ]
+    }
+  ]
+}

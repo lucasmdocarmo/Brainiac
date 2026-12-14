@@ -1,0 +1,38 @@
+{
+  "apiVersion": "brainiac-skill/v1",
+  "id": "native.decomposition",
+  "version": "1.0.0",
+  "entrypoint": "SKILL.md",
+  "references": [],
+  "dependencies": [],
+  "applicability": {
+    "languages": [
+      "cpp",
+      "rust"
+    ],
+    "tasks": [
+      "feature",
+      "defect"
+    ],
+    "roles": [
+      "planner"
+    ]
+  },
+  "requestedTools": [
+    {
+      "id": "inspect",
+      "contract": "1"
+    }
+  ],
+  "expectedOutputs": [
+    {
+      "kind": "plan",
+      "contract": "1"
+    }
+  ],
+  "provenance": {
+    "author": "Brainiac",
+    "source": "original native engineering procedures",
+    "reuse": "original"
+  }
+}

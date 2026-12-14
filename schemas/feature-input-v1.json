@@ -1,0 +1,90 @@
+{
+  "$defs": {
+    "Need": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "statement"
+      ],
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": {
+      "type": "string"
+    },
+    "constraints": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "id": {
+      "type": "string"
+    },
+    "needs": {
+      "description": "Optional operator-authored anchors. With none, the entire request is one anchor.",
+      "items": {
+        "$ref": "#/$defs/Need"
+      },
+      "type": "array"
+    },
+    "nonGoals": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "project": {
+      "type": "string"
+    },
+    "questions": {
+      "items": {
+        "$ref": "#/$defs/Need"
+      },
+      "type": "array"
+    },
+    "request": {
+      "type": "string"
+    },
+    "revision": {
+      "format": "uint64",
+      "minimum": 0,
+      "type": "integer"
+    },
+    "skills": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "task": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "id",
+    "project",
+    "task",
+    "revision",
+    "request",
+    "needs",
+    "nonGoals",
+    "constraints",
+    "questions",
+    "skills"
+  ],
+  "title": "Input",
+  "type": "object"
+}
