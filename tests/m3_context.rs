@@ -119,7 +119,7 @@ fn secrets_binary_paths_artifacts_expiry_and_source_drift_are_checked() {
     let l = f.lease();
     let path = "parser/src/data.txt";
     for data in [
-        b"-----BEGIN PRIVATE KEY-----\nfixture-only\n".as_slice(),
+        concat!("-----BEGIN PRIVATE", " KEY-----\nfixture-only\n").as_bytes(),
         b"binary\0payload".as_slice(),
     ] {
         fs::write(l.root.join("source").join(path), data).unwrap();

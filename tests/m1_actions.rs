@@ -357,7 +357,7 @@ fn command_child() {
             std::io::stdout().write_all(&b).unwrap();
             std::io::stderr().write_all(&b).unwrap();
         }
-        "secret" => println!("ghp_123456789012345678901234567890"),
+        "secret" => println!("{}", concat!("ghp_", "123456789012345678901234567890")),
         "configured-secret" => println!("private-value"),
         "hold" | "cancel" => std::thread::sleep(std::time::Duration::from_secs(20)),
         "isolation" => {

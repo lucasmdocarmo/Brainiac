@@ -344,7 +344,7 @@ fn input_secrets_size_and_cancellation_block_connector_dispatch() {
         let mut selected = route();
         match mode {
             "literal" => r.prompt = TOKEN.into(),
-            "signature" => r.context = vec!["sk-ant-12345678901234567890".into()],
+            "signature" => r.context = vec![concat!("sk-ant-", "12345678901234567890").into()],
             "limit" => c.max_request_bytes = 10,
             "route" => selected.model = TOKEN.into(),
             _ => (),

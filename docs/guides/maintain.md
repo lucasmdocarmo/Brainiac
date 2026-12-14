@@ -41,7 +41,7 @@ stops there with a non-zero exit status. `1 skipped` in the hook check means `cl
 installed on this machine: the one case that formats a real C++ file cannot run without it.
 
 The engine half takes about seven minutes, almost all of it in three test files that start real
-compilers and sandboxed processes. It ends with 25 `test result` lines (197 tests passed, 0 failed,
+compilers and sandboxed processes. It ends with 25 `test result` lines (198 tests passed, 0 failed,
 9 ignored on that date) and the crash probe's last lines.
 
 ### What `make check-engine` runs

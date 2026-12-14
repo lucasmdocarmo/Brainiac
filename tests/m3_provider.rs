@@ -406,7 +406,7 @@ fn provider_cli_schema_and_normalization_agree() {
 #[test]
 fn sensitive_content_split_across_events_is_rejected_after_assembly() {
     let r = request();
-    let text=json!({"schema":reasoning::REPLY_VERSION,"body":{"refusal":{"reason":"-----BEGIN PRIVATE KEY----- fixture"}}}).to_string();
+    let text=json!({"schema":reasoning::REPLY_VERSION,"body":{"refusal":{"reason":concat!("-----BEGIN PRIVATE", " KEY----- fixture")}}}).to_string();
     let mut events = vec![start(&r)];
     for c in text.chars() {
         events.push(Event::Text {

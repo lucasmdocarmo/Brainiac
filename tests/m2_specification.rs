@@ -525,13 +525,13 @@ fn frozen_verification_rules_and_sensitive_input_boundaries_are_preserved() {
             .contains(&json!("review"))
     );
     let mut sensitive = input();
-    sensitive.request = "-----BEGIN PRIVATE KEY-----".into();
+    sensitive.request = concat!("-----BEGIN PRIVATE", " KEY-----").into();
     assert_eq!(
         planner::prepare(&f.store(), &lease, &sensitive).err(),
         Some("sensitive_feature_content")
     );
     let mut d = example("parser-draft.json");
-    d["scope"] = json!(["-----BEGIN PRIVATE KEY-----"]);
+    d["scope"] = json!([concat!("-----BEGIN PRIVATE", " KEY-----")]);
     let mut s = script(&p, frame(d));
     assert_eq!(
         planner::plan(&f.store(), &lease, &i, &mut s).err(),

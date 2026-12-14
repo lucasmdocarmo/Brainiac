@@ -89,7 +89,7 @@ test result: ok. 13 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; fin
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
 ```
 
-Added up over the 25 lines: **197 passed, 0 failed, 9 ignored**. That is 24 unit tests, 171
+Added up over the 25 lines: **198 passed, 0 failed, 9 ignored**. That is 24 unit tests, 172
 integration tests and 2 documentation tests. The tests ran for about seven minutes in total;
 `tests/m2_checks.rs`, `tests/m2_loop.rs` and `tests/m2_supervisor.rs` start real compilers and
 sandboxed processes and take almost all of it (125, 165 and 88 seconds).
@@ -224,8 +224,8 @@ no `schema` field. New commands use the first shape, `brainiac-diagnostic/v1`.
 
 | Kind | Where | Count | Notes |
 |---|---|---|---|
-| Unit tests | `#[cfg(test)]` modules in `src/journal.rs`, `src/patch.rs`, `src/supervisor/completion.rs`, `src/provider/direct/tests.rs`; `src/supervisor.rs` includes `tests/support/supervisor_crash.rs` | 17 run, 4 ignored | Need private access or a crash inside the library |
-| Integration tests | `tests/*.rs`, 21 files | 152 run, 5 ignored | Named by milestone: `foundation`, `protocol`, `m1_*`, `m2_*`, `m3_*`. Most run the real binary (`CARGO_BIN_EXE_brainiac`) |
+| Unit tests | `#[cfg(test)]` modules in `src/help.rs`, `src/kit.rs`, `src/journal.rs`, `src/patch.rs`, `src/supervisor/completion.rs`, `src/provider/direct/tests.rs`; `src/supervisor.rs` includes `tests/support/supervisor_crash.rs` | 24 run, 4 ignored | Need private access or a crash inside the library |
+| Integration tests | `tests/*.rs`, 22 files | 172 run, 5 ignored | Named by milestone: `foundation`, `protocol`, `m1_*`, `m2_*`, `m3_*`; `daily_cli` covers the daily commands. Most run the real binary (`CARGO_BIN_EXE_brainiac`) |
 | Documentation tests | `src/protocol/mod.rs`, `src/provider/security.rs` | 2 | Both are `compile_fail`: they prove a misuse does not compile |
 | Shared helpers | `tests/support/*.rs` | none | Included with `#[path]`; not test binaries |
 | Fixtures | `tests/fixtures/` (protocol and Blueprint inputs), `examples/` (inputs the documentation also uses) | none | Synthetic, small, reproducible. A fixture is never a recording of a real account |
@@ -234,6 +234,14 @@ Rules: a test asserts the exact error code, not only "it failed". A negative cas
 invariant it exercises. A test that needs a process to die uses a real subprocess, not a mock. Tests
 use dummy credentials and local sockets; no test opens a connection outside the machine. A failing
 check is never replaced by a mock that passes, and a test is never weakened to make a change pass.
+
+**A fixture shaped like a credential is assembled, never written in one piece.** Several tests
+need text that looks like an AWS key id, a GitHub token, an API key or a private-key header,
+because they prove the engine refuses it. Secret scanners (GitHub's among them) match text and
+cannot tell such a fixture from a leak, so the test writes
+`concat!("AKIA", "IOSFODNN7EXAMPLE")` instead of the whole string. The compiled test is the same.
+`no_file_carries_a_key_shaped_string_in_one_piece` in `tests/foundation.rs` reads every file of
+the repository and fails, with the file and the line, when one carries such a string whole.
 
 ### The nine ignored tests
 

@@ -49,6 +49,11 @@ The engine, the C++ kit (0.4.1) and the Rust kit (0.3.0) become one repository a
 
 ### Changed
 
+- **No file carries a key-shaped string in one piece.** The tests that prove the engine refuses
+  credentials assembled their fake AWS key ids, GitHub tokens, API key and private-key headers
+  from literals that GitHub's secret scanning reported as a leak. They are now built with
+  `concat!`, and a test in `tests/foundation.rs` fails when any file of the repository carries one
+  whole. No real credential was ever in the repository.
 - **`brainiac` and `brainiac --help` print a short grouped overview** instead of fifty usage lines:
   the daily commands first, then the engine's command words in the order a run uses them. A command
   given wrong arguments prints `Invalid arguments. Run brainiac --help.` followed by that command's

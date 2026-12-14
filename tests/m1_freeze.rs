@@ -393,9 +393,18 @@ fn credential_signature_matches_key_shapes_and_not_ordinary_identifiers() {
     )
     .unwrap();
     // The key shape itself (prefix plus 16 upper-case letters or digits) is still refused,
-    // whatever follows it.
-    fs::write(p.join("src/aws.txt"), "key = AKIAIOSFODNN7EXAMPLE\n").unwrap();
-    fs::write(p.join("src/sts.txt"), "ASIAIOSFODNN7EXAMPLE-backup\n").unwrap();
+    // whatever follows it. The fixtures are assembled with concat! so that no secret scanner
+    // reads this file as a leak (tests/foundation.rs checks that).
+    fs::write(
+        p.join("src/aws.txt"),
+        concat!("key = AKIA", "IOSFODNN7EXAMPLE\n"),
+    )
+    .unwrap();
+    fs::write(
+        p.join("src/sts.txt"),
+        concat!("ASIA", "IOSFODNN7EXAMPLE-backup\n"),
+    )
+    .unwrap();
     let receipt = ok(t.run("capture", None));
     let excluded = |name: &str| {
         receipt["exclusions"]
@@ -420,7 +429,7 @@ fn dirty_bytes_config_modes_exclusions_and_immutable_history() {
         ("src/untracked.rs", "unique untracked"),
         ("src/.env", "private-one"),
         ("src/ignored.log", "private-two"),
-        ("src/leak.txt", "ghp_0123456789abcdefghij"),
+        ("src/leak.txt", concat!("ghp_", "0123456789abcdefghij")),
         ("src/customer.bin", "private-three"),
         ("outside", "private-four"),
     ] {
@@ -474,7 +483,7 @@ fn dirty_bytes_config_modes_exclusions_and_immutable_history() {
         "private-two",
         "private-three",
         "private-four",
-        "ghp_0123456789abcdefghij",
+        concat!("ghp_", "0123456789abcdefghij"),
         "staged version",
     ] {
         assert!(
@@ -573,7 +582,7 @@ fn target_cannot_supply_the_capture_policy_or_external_file_bytes() {
     fs::remove_file(alias).unwrap();
     fs::write(
         t.project.join("src/bad.txt"),
-        b"-----BEGIN OPENSSH PRIVATE KEY-----\nfixture-data",
+        concat!("-----BEGIN OPENSSH PRIVATE", " KEY-----\nfixture-data"),
     )
     .unwrap();
     let receipt = ok(t.run("capture", None));

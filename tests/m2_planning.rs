@@ -477,7 +477,7 @@ fn hostile_inputs_limits_and_protected_specification_fields_fail_closed() {
         Some("stale_or_invalid_specification")
     );
     i = f.input(&l);
-    i.reason = "-----BEGIN PRIVATE KEY-----".into();
+    i.reason = concat!("-----BEGIN PRIVATE", " KEY-----").into();
     assert_eq!(
         plan::prepare(&f.store(), &l, &i).err(),
         Some("sensitive_plan_content")

@@ -13,7 +13,8 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format; checkout supports it from v6.0.3.
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Toolchain
@@ -28,7 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      # This repository uses Git's SHA-256 object format; checkout supports it from v6.0.3.
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Check the kit and the documentation
