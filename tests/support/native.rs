@@ -44,7 +44,15 @@ pub fn tools() -> Toolchain {
                 ("ranlib", clt.join("usr/bin/ranlib")),
                 ("shell", PathBuf::from("/bin/sh")),
             ] {
-                tools.insert(name.into(), Tool::inspect(&p).unwrap());
+                // A refusal names the tool: these paths are this machine's, and another machine
+                // (a CI runner) can hold a different file there.
+                let tool = Tool::inspect(&p).unwrap_or_else(|e| {
+                    let about = std::fs::metadata(&p)
+                        .map(|m| format!("{} bytes, regular file: {}", m.len(), m.is_file()))
+                        .unwrap_or_else(|e| format!("cannot be read: {e}"));
+                    panic!("tool `{name}` at {}: {e} ({about})", p.display())
+                });
+                tools.insert(name.into(), tool);
             }
             Toolchain {
                 api_version: "brainiac-toolchain/v1".into(),

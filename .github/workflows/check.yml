@@ -18,7 +18,12 @@ jobs:
         with:
           persist-credentials: false
       - name: Toolchain
-        run: rustc --version --verbose && cargo --version
+        run: |
+          rustc --version --verbose && cargo --version
+          # The native tools the engine's tests pin (tests/support/native.rs): size and architectures.
+          ls -lL /Library/Developer/CommandLineTools/usr/bin/{clang,clang++,make,gnumake,ld,ar,ranlib} \
+            /opt/homebrew/bin/{cmake,ctest} /bin/bash /bin/sh || true
+          lipo -archs /Library/Developer/CommandLineTools/usr/bin/clang || true
       - name: Fetch locked dependencies
         run: cargo fetch --locked
       - name: Check everything
