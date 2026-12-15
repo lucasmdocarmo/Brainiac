@@ -317,7 +317,7 @@ the profile. It does not execute the file.
 | Field | Rule |
 |---|---|
 | `apiVersion` | `brainiac-toolchain/v1` |
-| `tools` | 1 to 32 entries. The key is a logical name (letters, digits, `_`, at most 64 characters); the value is an absolute path and its digest. A file of at most 256 MiB. |
+| `tools` | 1 to 32 entries. The key is a logical name (letters, digits, `_`, at most 64 characters); the value is an absolute path and its digest. A file of at most 1 GiB. |
 | `readRoots` | At most 16 canonical paths: a directory (the whole subtree becomes readable) or one file. Not the filesystem root, not the home directory or a parent of it, and not overlapping the workspace, the project or the journal. |
 | `environment` | At most 32 variables added to the command's environment. |
 | `rustChannel` | The Rust release the operator states these tools are, for example `1.96.0`, or `null`. |
@@ -923,7 +923,7 @@ ones met most often here:
 | `command_cancelled_before_dispatch` | A cancellation arrived before the start. | Run again with a new attempt name. |
 | `executable_unavailable`, `executable_read_limit`, `executable_digest_mismatch` | The executable is missing, above 128 MiB, or not the bytes that were reviewed. | Correct the path or inspect the file again and review the change. |
 | `unsafe_command_source` | A `sourceReads` path does not exist in the workspace's source tree, or is not a plain file or directory. | Correct the path. Nothing was journaled and no directory was created. |
-| `absolute_tool_path_required`, `toolchain_unavailable`, `unsupported_tool_file`, `toolchain_digest_mismatch`, `invalid_tool_digest` | A tool path is relative, missing, not a regular file of at most 256 MiB, or changed since it was inspected; or the profile lacks a tool name the adapter needs. | Fix the profile with `toolchain inspect`. |
+| `absolute_tool_path_required`, `toolchain_unavailable`, `unsupported_tool_file`, `toolchain_digest_mismatch`, `invalid_tool_digest` | A tool path is relative, missing, not a regular file of at most 1 GiB, or changed since it was inspected; or the profile lacks a tool name the adapter needs. | Fix the profile with `toolchain inspect`. |
 | `invalid_toolchain`, `unsafe_toolchain_root`, `unsafe_toolchain_path`, `overlapping_toolchain_boundary` | The profile breaks a rule in [Toolchain profiles](#toolchain-profiles); a tool directory contains `:`; or a path overlaps the workspace, the project or the journal. | Fix the profile. |
 | `unsupported_check` | An unknown `--adapter`, a wrong `apiVersion` in the check, or the `configure` phase with Cargo. | Use `cargo` or `cmake-ctest`. |
 | `check_document_limit`, `invalid_check_document`, `unsupported_check_options`, `invalid_check_directory`, `unbound_check_tool` | The options or the check is too large, malformed, has the wrong version or a bad directory name, or its executable is not a tool of its profile. | Fix the file; produce checks with `check plan`. |

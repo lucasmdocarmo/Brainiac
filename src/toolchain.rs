@@ -10,6 +10,10 @@ use std::{
     path::{Path, PathBuf},
 };
 
+/// The largest tool file the engine pins: 1 GiB. The file is hashed as a stream, so this bounds
+/// time, not memory. Apple's `clang` for two processor architectures is 277 MiB (ADR-029).
+pub const MAX_TOOL_BYTES: u64 = 1024 * 1024 * 1024;
+
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
 #[serde(deny_unknown_fields)]
 pub struct Tool {
@@ -49,19 +53,19 @@ pub fn file_digest(path: &Path) -> Result<Digest> {
         .open(path)
         .map_err(|_| "toolchain_unavailable")?;
     let m = f.metadata().map_err(|_| "toolchain_unavailable")?;
-    if !m.is_file() || m.len() > 256 * 1024 * 1024 {
+    if !m.is_file() || m.len() > MAX_TOOL_BYTES {
         return Err("unsupported_tool_file");
     }
     let mut sha = Sha256::new();
     let mut buffer = [0; 65536];
-    let mut total = 0usize;
+    let mut total = 0u64;
     loop {
         let n = f.read(&mut buffer).map_err(|_| "toolchain_unavailable")?;
         if n == 0 {
             break;
         }
-        total += n;
-        if total > 256 * 1024 * 1024 {
+        total += n as u64;
+        if total > MAX_TOOL_BYTES {
             return Err("unsupported_tool_file");
         }
         sha.update(&buffer[..n]);
@@ -176,5 +180,40 @@ impl Toolchain {
         }
         dirs.extend(["/usr/bin", "/bin"]);
         Ok(dirs.join(":"))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// `/Library/Developer/CommandLineTools/usr/bin/clang` on GitHub's macOS runner, 2026-12-14:
+    /// one file holding the compiler for two processor architectures.
+    const UNIVERSAL_CLANG_BYTES: u64 = 290_664_032;
+
+    /// A file of the given length that takes no disk space: only its length is recorded.
+    fn sparse(dir: &Path, name: &str, bytes: u64) -> PathBuf {
+        let path = dir.join(name);
+        std::fs::File::create(&path)
+            .unwrap()
+            .set_len(bytes)
+            .unwrap();
+        path
+    }
+
+    #[test]
+    fn a_tool_as_large_as_a_two_architecture_clang_is_pinned() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = sparse(dir.path(), "clang", UNIVERSAL_CLANG_BYTES);
+        let tool = Tool::inspect(&path).unwrap();
+        assert_eq!(tool.path, path);
+        assert_eq!(tool.sha256.as_str().len(), 64);
+    }
+
+    #[test]
+    fn a_tool_over_the_limit_is_refused() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = sparse(dir.path(), "too-large", MAX_TOOL_BYTES + 1);
+        assert_eq!(Tool::inspect(&path).unwrap_err(), "unsupported_tool_file");
     }
 }

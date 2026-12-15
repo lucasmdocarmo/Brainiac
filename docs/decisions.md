@@ -3,7 +3,7 @@
 **Who this is for:** an engineer who wants to know why Brainiac is built the way it is, or who is
 about to make a design choice that later readers will need to understand.
 
-This page holds the project's architecture decision records, ADR-001 to ADR-028. It first explains
+This page holds the project's architecture decision records, ADR-001 to ADR-029. It first explains
 what such a record is, how to read one and how to add one. An index follows, then the records
 themselves. After reading it you can find the decision behind a rule in the code, tell a decision
 that is in force from one that is still a proposal, and write a new record in the same form.
@@ -130,6 +130,7 @@ the records:
 | [ADR-026](#adr-026-native-direct-providers-and-bounded-stateless-continuations) | Native direct providers and bounded stateless continuations | Recorded with BRC-030/031 | Anthropic and OpenAI are reached through one native HTTPS stack with strict limits. A continuation is bound to the complete exchange. |
 | [ADR-027](#adr-027-one-repository-and-one-kit-for-c-and-rust) | One repository and one kit for C++ and Rust | Accepted | The engine and the kit are one product in one repository under one version number, and the kit is one tree for both languages. |
 | [ADR-028](#adr-028-daily-commands-and-the-kit-inside-the-binary) | Daily commands and the kit inside the binary | Accepted | `brainiac init`, `skills`, `skill show`, `doctor` and `help` are short, default to the current folder, and install the kit from a copy embedded in the binary. |
+| [ADR-029](#adr-029-a-pinned-tool-may-be-up-to-1-gib) | A pinned tool may be up to 1 GiB | Accepted | The largest tool file the engine hashes and pins is 1 GiB, up from 256 MiB, because Apple's `clang` for two processor architectures is 277 MiB. |
 
 ## The records
 
@@ -915,6 +916,54 @@ Option 2.
   reported by `doctor` as "changed by you".
 - The planned names `brainiac kit init` and `brainiac kit doctor` are replaced by `brainiac init`
   and `brainiac doctor`; BRC-075's text in `planning/tasks.json` still uses the old names.
+
+### ADR-029: A pinned tool may be up to 1 GiB
+
+**In plain words:** the engine records the SHA-256 digest of every build tool before it lets a
+check run it, and it refused any tool file larger than 256 MiB. A real compiler is larger than
+that, so the limit is now 1 GiB.
+
+**Status:** Accepted on 2026-12-14. Requirement: BR-13. Milestone: M2.
+
+#### Context
+
+`brainiac toolchain inspect` and every check hash each tool of the toolchain profile, and refuse a
+file that is not a regular file or is over a size limit with `unsupported_tool_file`. The limit
+was 256 MiB. Every test had run on one Mac with macOS 27, where
+`/Library/Developer/CommandLineTools/usr/bin/clang` holds one processor architecture and is
+119 MiB.
+
+The first CI run on GitHub's macOS runner failed all eight tests of `tests/m2_checks.rs`: there the
+same path holds the compiler for two architectures (x86_64 and arm64) in one file of 290,664,032
+bytes, 277 MiB. On such a Mac nobody could pin Apple's C or C++ compiler, so no C++ check could
+run.
+
+#### Options
+
+1. **Keep 256 MiB and skip the native tests on CI.** The engine stays unusable for C++ on every
+   Mac whose `clang` holds two architectures.
+2. **Remove the limit.** A profile could then name a file of any size, and one check could spend
+   unbounded time hashing.
+3. **Raise the limit to 1 GiB.** Room for the largest compiler seen (277 MiB) more than three times
+   over, and still a bound.
+
+#### Decision
+
+Option 3. The limit is one constant, `MAX_TOOL_BYTES` in `src/toolchain.rs`. The file is hashed as
+a stream through a 64 KiB buffer, so the limit bounds time and not memory.
+
+#### Consequences
+
+- The error names and the profile's schema do not change; only the size that is refused does.
+- Hashing 1 GiB takes about 2 seconds in a release build on the Mac this was measured on (277 MiB
+  in 0.5 s).
+- In debug and test builds the `sha2` crate is now compiled with optimisation
+  (`[profile.dev.package.sha2]` in `Cargo.toml`). Without it SHA-256 ran at about 26 MiB/s, and
+  the tests, which hash the real compilers at every check, spent most of their time hashing.
+- Not changed: a command's own executable is still read whole into memory and limited to 128 MiB
+  (`src/executor.rs`). A check launches `cargo`, `cmake` or `ctest`, which are far smaller; a
+  profile that makes a two-architecture `clang` the direct executable of a check is refused with
+  `executable_read_limit`.
 
 ## What can go wrong
 

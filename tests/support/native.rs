@@ -18,15 +18,34 @@ pub fn tools() -> Toolchain {
     static TOOLS: OnceLock<Toolchain> = OnceLock::new();
     TOOLS
         .get_or_init(|| {
-            let rustc = command_path("rustup", &["which", "rustc"]);
-            let cargo = command_path("rustup", &["which", "cargo"]);
+            // Read roots must be real paths, so links are resolved here, as for cmake below.
+            let rustc = command_path("rustup", &["which", "rustc"])
+                .canonicalize()
+                .unwrap();
+            let cargo = command_path("rustup", &["which", "cargo"])
+                .canonicalize()
+                .unwrap();
             let rustroot = rustc.parent().unwrap().parent().unwrap();
             let clt = Path::new("/Library/Developer/CommandLineTools");
             let cmake = Path::new("/opt/homebrew/bin/cmake").canonicalize().unwrap();
             let cmakeroot = cmake.parent().unwrap().parent().unwrap();
-            let sdk = command_path("xcrun", &["--show-sdk-path"])
+            // The SDK of the pinned compiler: on a Mac with a full Xcode selected, plain `xcrun`
+            // names an SDK inside Xcode.app, which is outside the read roots below.
+            let sdk = Command::new("xcrun")
+                .env("DEVELOPER_DIR", clt)
+                .arg("--show-sdk-path")
+                .output()
+                .unwrap();
+            assert!(sdk.status.success(), "xcrun --show-sdk-path failed");
+            let sdk = PathBuf::from(String::from_utf8(sdk.stdout).unwrap().trim())
                 .canonicalize()
                 .unwrap();
+            assert!(
+                sdk.starts_with(clt),
+                "SDK {} is outside {}",
+                sdk.display(),
+                clt.display()
+            );
             let mut tools = BTreeMap::new();
             for (name, p) in [
                 ("cargo", cargo.clone()),

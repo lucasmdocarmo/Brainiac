@@ -28,3 +28,9 @@ rustix = { version = "1", features = ["fs", "process"] }
 [dev-dependencies]
 rcgen = "0.13"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+
+# A check hashes every pinned tool before it runs, and the tests pin real compilers: hundreds of MiB
+# each time. Unoptimised, SHA-256 manages about 26 MiB/s and the hashing dominates the test run, so
+# this one crate is optimised in debug and test builds too.
+[profile.dev.package.sha2]
+opt-level = 3

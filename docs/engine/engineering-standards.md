@@ -89,10 +89,10 @@ test result: ok. 13 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; fin
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
 ```
 
-Added up over the 25 lines: **198 passed, 0 failed, 9 ignored**. That is 24 unit tests, 172
-integration tests and 2 documentation tests. The tests ran for about seven minutes in total;
+Added up over the 25 lines: **200 passed, 0 failed, 9 ignored**. That is 26 unit tests, 172
+integration tests and 2 documentation tests. The tests ran for about one minute in total;
 `tests/m2_checks.rs`, `tests/m2_loop.rs` and `tests/m2_supervisor.rs` start real compilers and
-sandboxed processes and take almost all of it (125, 165 and 88 seconds).
+sandboxed processes and take about half of it (9, 16 and 9 seconds).
 
 ```console
 $ cargo run --locked --offline --example storage_probe
@@ -224,7 +224,7 @@ no `schema` field. New commands use the first shape, `brainiac-diagnostic/v1`.
 
 | Kind | Where | Count | Notes |
 |---|---|---|---|
-| Unit tests | `#[cfg(test)]` modules in `src/help.rs`, `src/kit.rs`, `src/journal.rs`, `src/patch.rs`, `src/supervisor/completion.rs`, `src/provider/direct/tests.rs`; `src/supervisor.rs` includes `tests/support/supervisor_crash.rs` | 24 run, 4 ignored | Need private access or a crash inside the library |
+| Unit tests | `#[cfg(test)]` modules in `src/help.rs`, `src/kit.rs`, `src/toolchain.rs`, `src/journal.rs`, `src/patch.rs`, `src/supervisor/completion.rs`, `src/provider/direct/tests.rs`; `src/supervisor.rs` includes `tests/support/supervisor_crash.rs` | 26 run, 4 ignored | Need private access or a crash inside the library |
 | Integration tests | `tests/*.rs`, 22 files | 172 run, 5 ignored | Named by milestone: `foundation`, `protocol`, `m1_*`, `m2_*`, `m3_*`; `daily_cli` covers the daily commands. Most run the real binary (`CARGO_BIN_EXE_brainiac`) |
 | Documentation tests | `src/protocol/mod.rs`, `src/provider/security.rs` | 2 | Both are `compile_fail`: they prove a misuse does not compile |
 | Shared helpers | `tests/support/*.rs` | none | Included with `#[path]`; not test binaries |

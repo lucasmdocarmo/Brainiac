@@ -54,6 +54,10 @@ The engine, the C++ kit (0.4.1) and the Rust kit (0.3.0) become one repository a
   from literals that GitHub's secret scanning reported as a leak. They are now built with
   `concat!`, and a test in `tests/foundation.rs` fails when any file of the repository carries one
   whole. No real credential was ever in the repository.
+- **CI uses `actions/checkout` v7.** The repository uses Git's SHA-256 object format, which
+  version 4 cannot fetch.
+- **Debug and test builds optimise the `sha2` crate**, so hashing the pinned tools no longer
+  dominates the test run.
 - **`brainiac` and `brainiac --help` print a short grouped overview** instead of fifty usage lines:
   the daily commands first, then the engine's command words in the order a run uses them. A command
   given wrong arguments prints `Invalid arguments. Run brainiac --help.` followed by that command's
@@ -86,6 +90,10 @@ The engine, the C++ kit (0.4.1) and the Rust kit (0.3.0) become one repository a
 
 ### Fixed
 
+- **A tool larger than 256 MiB could not be pinned.** `toolchain inspect` and every check refused
+  it with `unsupported_tool_file`. Apple's `clang` holds two processor architectures on Macs
+  before macOS 27 and is 277 MiB there, so no C++ check could run on such a Mac. The limit is now
+  1 GiB (ADR-029).
 - **Without `jq`, on macOS, the three guards allowed everything.** The fallback that reads the
   command from the hook's input used a `sed` expression that only GNU sed accepts; on BSD sed it
   matched nothing, and an empty command is allowed. The expression is now portable, and every

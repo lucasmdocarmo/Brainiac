@@ -40,8 +40,9 @@ A step that fails prints a line starting with `x` for every problem and a final 
 stops there with a non-zero exit status. `1 skipped` in the hook check means `clang-format` is not
 installed on this machine: the one case that formats a real C++ file cannot run without it.
 
-The engine half takes about seven minutes, almost all of it in three test files that start real
-compilers and sandboxed processes. It ends with 25 `test result` lines (198 tests passed, 0 failed,
+With the build folder already filled, the whole gate took 99 seconds on 2026-12-14, and the tests
+ran for about one minute of that; a first build adds a few minutes. Three test files start real
+compilers and sandboxed processes and take about half of the test time. It ends with 25 `test result` lines (200 tests passed, 0 failed,
 9 ignored on that date) and the crash probe's last lines.
 
 ### What `make check-engine` runs
